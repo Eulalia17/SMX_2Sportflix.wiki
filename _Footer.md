@@ -1,3 +1,4 @@
+# Actividad 0
 ## Investigar 
 1. ¿Qué es Arduino?
 Arduino es una plataforma de hardware y software libre que permite a los usuarios crear proyectos electrónicos interactivos conectando el mundo digital con el físico. Se compone de una placa electrónica con un microcontrolador y un entorno de desarrollo (IDE) en el que se puede escribir y cargar código para controlar componentes como sensores y motores. Es una herramienta accesible para principiantes en programación y electrónica, gracias a su facilidad de uso, bajo coste y una comunidad en línea muy activa que proporciona muchos recursos. 
@@ -22,8 +23,4 @@ Arduino es una plataforma de electrónica de código abierto compuesta por hardw
 7. ¿Qué es el Arduino IDE?
 Arduino IDE es el software gratuito y de código abierto para computadoras que permite escribir, compilar y cargar programas (llamados "sketches") en placas Arduino. Combina herramientas esenciales en una sola aplicación, como un editor de texto para escribir código, un compilador para convertirlo a lenguaje de máquina, un cargador para enviarlo a la placa y un depurador para encontrar errores. Su uso es fundamental para interactuar con el hardware de Arduino y crear proyectos.
 
-## Instalar y poner a punto.
 
-## Instalación de Arduino.
-
-## Puesta a punto de Arduino PDF.
