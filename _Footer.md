@@ -31,6 +31,7 @@ Arduino es una plataforma de electrónica de código abierto compuesta por hardw
 
 7. ¿Qué es el Arduino IDE?
 Arduino IDE es el software gratuito y de código abierto para computadoras que permite escribir, compilar y cargar programas (llamados "sketches") en placas Arduino. Combina herramientas esenciales en una sola aplicación, como un editor de texto para escribir código, un compilador para convertirlo a lenguaje de máquina, un cargador para enviarlo a la placa y un depurador para encontrar errores. Su uso es fundamental para interactuar con el hardware de Arduino y crear proyectos.
+
 ![download](https://github.com/user-attachments/assets/210ca6d4-f766-4e41-ad83-ccd0e8b7ada4)
 
 ## Pasos para poner a punto y instalar:
