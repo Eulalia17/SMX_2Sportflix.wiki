@@ -176,7 +176,8 @@ Espera 1 segundo.
 
 (5) Vídeo de la práctica
 
-(6) Imagen para el blog o proyecto
+(Estará enviado en la actividad porque el vídeo es demasiado grande como para que pueda meterlo en github.)
+
 
 Práctica 2: SEMÁFORO 
 Componentes necesarios 
