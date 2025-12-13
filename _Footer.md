@@ -151,6 +151,7 @@ Conectan la placa con los componentes.
 
 (3) Esquema del circuito
 
+<img width="982" height="235" alt="image" src="https://github.com/user-attachments/assets/e37782cf-e45f-46be-8f47-9c41679c81b4" />
 
 (4) How To + Código explicado
 
