@@ -6,6 +6,7 @@ Arduino es una plataforma de hardware y software libre que permite a los usuario
 
 2. ¿Cuáles son sus características más importantes?
 Las características son atributos o cualidades que distinguen a algo o alguien de sus semejantes, permitiendo su descripción o definición. Estas pueden ser objetivas, como la altura, o subjetivas, como la amabilidad. Se utilizan para identificar y comprender un objeto, persona o concepto, ya sean rasgos físicos, psicológicos, sociales o intelectuales. 
+
 ![download](https://github.com/user-attachments/assets/e8057f42-f1ec-4a73-b950-3cbcb3e73771)
 
 3. ¿Cuál es el origen de Arduino?
