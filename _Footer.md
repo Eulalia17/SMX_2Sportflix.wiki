@@ -119,6 +119,61 @@ Si conectas el LED directamente al (+) de la pila con su resistencia → se enci
 Si conectas el LED directamente al (–) / GND sin tensión → no se enciende.
 En ningún caso parpadea, porque ya no está controlado por el GPIO del ESP32.
 
+PRÁCTICA 1: BLINK / LED
+
+(1) Objetivo de la práctica
+
+El objetivo de esta práctica es aprender a utilizar la placa ESP32-S3 WROOM para controlar el encendido y apagado de un LED mediante programación.
+Se trabaja el programa básico Blink, que permite entender cómo funciona un pin GPIO como salida y cómo se ejecuta un programa en Arduino.
+
+(2) Material y explicación de cada componente
+
+ESP32-S3 WROOM
+Microcontrolador que ejecuta el programa y controla el LED.
+
+Cable USB
+Sirve para alimentar la placa y cargar el código desde el ordenador.
+
+GPIO Extension Board
+Facilita la identificación de los pines GPIO.
+
+Breadboard (protoboard)
+Permite montar el circuito sin soldar.
+
+LED
+Elemento visual que se enciende y apaga.
+
+Resistencia (220Ω)
+Protege el LED limitando la corriente.
+
+Cables jumper
+Conectan la placa con los componentes.
+
+(3) Esquema del circuito
+
+(4) How To + Código explicado
+<img width="369" height="520" alt="image" src="https://github.com/user-attachments/assets/961e2803-e4cd-491b-adcf-edefea974d6d" />
+
+Explicación
+
+#define LED_BUILTIN 2
+Asigna el pin GPIO2 al LED.
+
+setup()
+Se ejecuta una sola vez y configura el pin como salida.
+
+loop()
+Se repite continuamente.
+
+digitalWrite()
+Enciende o apaga el LED.
+
+delay(1000)
+Espera 1 segundo.
+
+(5) Vídeo de la práctica
+
+(6) Imagen para el blog o proyecto
 
 Práctica 2: SEMÁFORO 
 Componentes necesarios 
