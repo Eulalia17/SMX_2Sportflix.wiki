@@ -202,3 +202,63 @@ Objetivo: A partir de los conocimientos adquiridos en la anterior práctica hay 
 
 <img width="290" height="273" alt="image" src="https://github.com/user-attachments/assets/d23725dc-b935-4569-b42b-fdb9a2c4e762" />
 
+(1) Objetivo de la práctica
+
+El objetivo de esta práctica es construir un semáforo con tres LEDs (rojo, amarillo y verde) usando el ESP32-S3 WROOM, haciendo que las luces parpadeen de forma alterna y nunca a la vez, aplicando los conocimientos aprendidos en la práctica anterior.
+
+(2) Material y explicación de cada componente
+
+ESP32-S3 WROOM
+Controla los tres LEDs.
+
+Cable USB
+Alimentación y programación.
+
+GPIO Extension Board
+Facilita las conexiones.
+
+Breadboard
+Montaje del circuito.
+
+3 LEDs (rojo, amarillo y verde)
+Representan las luces del semáforo.
+
+3 resistencias de 220Ω
+Protegen cada LED.
+
+Cables jumper (x3 o más)
+Realizan las conexiones.
+
+(3) Esquema del circuito
+
+<img width="539" height="169" alt="image" src="https://github.com/user-attachments/assets/7f8f0959-7028-4480-9197-b1bd69289f4e" />
+
+
+(4) How To + Código explicado
+
+<img width="387" height="529" alt="image" src="https://github.com/user-attachments/assets/5b4a784e-050b-476a-8aec-ae0724d9c788" />
+
+
+Explicación
+
+Cada #define asigna un GPIO a un LED.
+
+pinMode() configura los pines como salida.
+
+digitalWrite(HIGH) enciende el LED.
+
+digitalWrite(LOW) lo apaga.
+
+delay() controla el tiempo de cada luz.
+
+(5) Vídeo de la práctica
+
+(Estará enviado en la actividad porque el vídeo es demasiado grande como para que pueda meterlo en github.)
+
+(6) Imagenes ejercicio
+
+<img width="301" height="273" alt="image" src="https://github.com/user-attachments/assets/9c550624-e08a-4831-b51d-705921344a9e" />
+
+<img width="277" height="330" alt="image" src="https://github.com/user-attachments/assets/f7fe7d92-4a21-40fd-8325-0abcbf3eccac" />
+
+<img width="290" height="273" alt="image" src="https://github.com/user-attachments/assets/d23725dc-b935-4569-b42b-fdb9a2c4e762" />
