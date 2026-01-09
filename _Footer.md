@@ -262,3 +262,122 @@ delay() controla el tiempo de cada luz.
 <img width="277" height="330" alt="image" src="https://github.com/user-attachments/assets/f7fe7d92-4a21-40fd-8325-0abcbf3eccac" />
 
 <img width="290" height="273" alt="image" src="https://github.com/user-attachments/assets/d23725dc-b935-4569-b42b-fdb9a2c4e762" />
+
+
+
+Actividad para hacer en clase
+
+Analiza el código  Analiza el código siguiente y responde:
+
+¿Cuáles son los pines de los leds?
+LED rojo → pin 2
+LED verde → pin 4
+LED amarillo → pin 5
+
+¿Qué hace el código?
+El programa enciende y apaga los LEDs de forma secuencial, simulando el funcionamiento de un semáforo simple mediante retardos de tiempo.
+La explicación del bucle FOR → El bucle for se utiliza para repetir un conjunto de instrucciones un número determinado de veces.
+Por ejemplo: 
+for (int = 0; i < 2;  i++) {
+   // código que se repite
+}
+En este caso, permite que cada LED parpadee dos veces sin repetir manualmente el mismo código.
+
+<img width="238" height="251" alt="image" src="https://github.com/user-attachments/assets/118a7827-a929-49ef-9918-1e31a4be0beb" />
+
+Practica 4 --> Button & Led
+Por lo general, hay tres partes básicas en un dispositivo de control automático completo: ENTRADA, SALIDA y CONTROL.
+En las prácticas anteriores vimos cómo el LED era la salida y el chip del ESP32-S3 era la parte de control. En aplicaciones algo más prácticas, podemos hacer que un dispositivo detecte el entorno circundante y reciba instrucciones y entonces ejecute una acción como puede ser encender un LED,  un timbre, etc.
+En esta práctica  vamos a controlar el estado del led a través de un botón. Esto es, cuando se presiona el botón, se enciende  el led y, cuando se suelte, se apagará.
+
+Lista de componentes
+Los componentes necesarios son los mismos que en la práctica de un led añadiendo un botón y una resistencia.
+Analicemos el botón. Este tipo de interruptor tiene 4 pines (interruptor de 2 polos). Dos pines de la izquierda están conectados y los lados derechos son los mismos:
+
+<img width="213" height="85" alt="image" src="https://github.com/user-attachments/assets/cc4a63d1-2191-4fcd-a08d-c5dcc61ab3bf" />
+
+
+El circuito a diseñar es el siguiente:
+
+<img width="325" height="259" alt="image" src="https://github.com/user-attachments/assets/6381e675-0cf8-47a0-85e9-897ffe756dc8" />
+
+
+Pues vamos a montar el circuito en Arduino!
+Recreamos esta imagen 
+
+<img width="653" height="317" alt="image" src="https://github.com/user-attachments/assets/3723ff4d-7ac8-420d-85ba-192d08dd43a5" />
+
+Después de recrearla la foto.
+
+
+
+
+
+A continuación ponemos este código:
+/**********************************************************************
+  Filename    : ButtonAndLed
+  Description : Control led by button.
+  Auther      : www.freenove.com
+  Modification: 2024/06/18
+**********************************************************************/
+#define PIN_LED    2
+#define PIN_BUTTON 13
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin PIN_LED as an output.
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_BUTTON, INPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  if (digitalRead(PIN_BUTTON) == LOW) {
+    digitalWrite(PIN_LED,LOW);
+  }else{
+    digitalWrite(PIN_LED,HIGH);
+  }else{
+    digitalWrite(PIN_LED,LOW);
+  }
+}
+
+
+
+Practica 5 --> Mini table Lamp
+Para esta práctica también usaremos un interruptor de botón, un LED para hacer una lámpara de mesa MINI, pero de manera diferente, esto es: al presionar el botón, el LED se encenderá y, al presionar el botón nuevamente, el LED se apagará. 
+La acción del interruptor ya no es momentánea (como el timbre de una puerta), sino que permanece encendida sin necesidad de presionarlo continuamente.
+
+<img width="691" height="374" alt="image" src="https://github.com/user-attachments/assets/c2518fc4-3d0a-49a0-92c7-35ac79bc59e6" />
+
+
+Ponemos este codigo:
+/**********************************************************************
+  Filename    : TableLamp
+  Description : Control led by button.
+  Auther      : www.freenove.com
+  Modification: 2024/06/18
+**********************************************************************/
+#define PIN_LED    2
+#define PIN_BUTTON 13
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin PIN_LED as an output.
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_BUTTON, INPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  if (digitalRead(PIN_BUTTON) == LOW) {
+    delay(20);
+    if (digitalRead(PIN_BUTTON) == LOW) {
+      reverseGPIO(PIN_LED);
+    }
+    while (digitalRead(PIN_BUTTON) == LOW);
+    delay(20);
+    //while (digitalRead(PIN_BUTTON) == LOW);
+  }
+}
+
+void reverseGPIO(int pin) {
+  digitalWrite(pin, !digitalRead(pin));
+}
