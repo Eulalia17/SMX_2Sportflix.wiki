@@ -266,3 +266,27 @@ delay() controla el tiempo de cada luz.
 
 
 ## M12UF1A2-led+button
+
+(1) Objetivo de la práctica
+
+El objetivo de esta práctica es aprender a controlar un LED mediante un botón utilizando una placa Arduino. Se trabajarán los conceptos básicos de entrada, salida y control, comprendiendo cómo el microcontrolador interpreta el estado de un botón y actúa sobre un LED. Además, se refuerza el uso del entorno Arduino IDE, la lógica de programación y las estructuras de control básicas.
+
+(2) Preguntas de la actividad
+
+1.¿Cuáles son los pines de los leds?
+LED rojo → pin 2
+LED verde → pin 4
+LED amarillo → pin 5
+
+
+<img width="207" height="244" alt="image" src="https://github.com/user-attachments/assets/b86d8c6c-73ec-4aff-8daa-c29da908bd1b" />
+
+
+2.¿Qué hace el código?
+El programa enciende y apaga los LEDs de forma secuencial, simulando el funcionamiento de un semáforo simple mediante retardos de tiempo.
+La explicación del bucle FOR → El bucle for se utiliza para repetir un conjunto de instrucciones un número determinado de veces.
+Por ejemplo: 
+for (int = 0; i < 2;  i++) {
+   // código que se repite
+}
+En este caso, permite que cada LED parpadee dos veces sin repetir manualmente el mismo código.
