@@ -305,3 +305,6 @@ for (int i = 0; i < 2; i++) {
 }
 En esta práctica, el bucle for permite que cada LED parpadee dos veces sin necesidad de repetir
 manualmente las mismas líneas de código, haciendo el programa más claro y eficiente.
+
+
+### Capítulo 2.1 – Button & Led
