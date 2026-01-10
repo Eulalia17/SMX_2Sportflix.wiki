@@ -322,3 +322,11 @@ Resistencia (220Ω – 330Ω): Protege el LED limitando la corriente.
 Protoboard: Permite montar el circuito sin soldaduras.
 
 Cables jumper: Realizan las conexiones entre los componentes.
+
+(4) Esquema del circuito
+
+
+(5) How To + Código explicado
+
+
+(6) Imagen para la entrada del blog o proyecto
