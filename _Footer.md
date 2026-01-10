@@ -273,20 +273,35 @@ El objetivo de esta práctica es aprender a controlar un LED mediante un botón 
 
 (2) Preguntas de la actividad
 
-1.¿Cuáles son los pines de los leds?
+1. Selecciona el extremo del jumper que está en el pin 2 y conéctalo donde dice 5V.
+¿Qué ocurre con el LED? Argumenta.
+El LED no parpadea y permanece encendido de forma continua.
+Esto ocurre porque al conectar el cable directamente al pin de 5V, se está suministrando una tensión
+constante al LED. El microcontrolador deja de controlar el encendido y apagado desde el pin digital 2,
+por lo que el código de parpadeo deja de tener efecto.
+
+2. Conecta cada cable o jumper al polo (-) o GND y al polo (+) de la pila. ¿Qué ocurre
+con el LED? Argumenta.
+El LED no parpadea y se mantiene encendido de manera fija.
+Esto sucede porque al alimentar el LED directamente desde la pila, el circuito deja de depender del
+Arduino y del programa cargado. El LED recibe corriente continua sin ningún control lógico que
+provoque el parpadeo.
+
+3. ¿Cuáles son los pines de los LEDs en el semáforo?
 LED rojo → pin 2
 LED verde → pin 4
 LED amarillo → pin 5
 
+4. ¿Qué hace el código del semáforo?
+El programa enciende y apaga los LEDs de forma secuencial, simulando el funcionamiento de un
+semáforo sencillo. Cada LED parpadea dos veces antes de pasar al siguiente, utilizando retardos de
+tiempo para controlar la duración de cada encendido y apagado.
 
-<img width="207" height="244" alt="image" src="https://github.com/user-attachments/assets/b86d8c6c-73ec-4aff-8daa-c29da908bd1b" />
-
-
-2.¿Qué hace el código?
-El programa enciende y apaga los LEDs de forma secuencial, simulando el funcionamiento de un semáforo simple mediante retardos de tiempo.
-La explicación del bucle FOR → El bucle for se utiliza para repetir un conjunto de instrucciones un número determinado de veces.
-Por ejemplo: 
-for (int = 0; i < 2;  i++) {
-   // código que se repite
+5. Explicación del bucle FOR
+El bucle for se utiliza para repetir un conjunto de instrucciones un número determinado de veces.
+Ejemplo:
+for (int i = 0; i < 2; i++) {
+ // código que se repite
 }
-En este caso, permite que cada LED parpadee dos veces sin repetir manualmente el mismo código.
+En esta práctica, el bucle for permite que cada LED parpadee dos veces sin necesidad de repetir
+manualmente las mismas líneas de código, haciendo el programa más claro y eficiente.
