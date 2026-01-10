@@ -308,3 +308,17 @@ manualmente las mismas líneas de código, haciendo el programa más claro y efi
 
 
 ### Capítulo 2.1 – Button & Led
+
+(3) Material y explicación de cada componente
+
+Arduino UNO: Placa de desarrollo que actúa como unidad de control del sistema.
+
+LED: Componente de salida que se enciende cuando recibe corriente eléctrica.
+
+Botón pulsador: Componente de entrada que envía una señal al Arduino cuando se presiona.
+
+Resistencia (220Ω – 330Ω): Protege el LED limitando la corriente.
+
+Protoboard: Permite montar el circuito sin soldaduras.
+
+Cables jumper: Realizan las conexiones entre los componentes.
