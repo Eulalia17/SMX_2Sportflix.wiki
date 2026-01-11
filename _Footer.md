@@ -287,6 +287,8 @@ Esto sucede porque al alimentar el LED directamente desde la pila, el circuito d
 Arduino y del programa cargado. El LED recibe corriente continua sin ningún control lógico que
 provoque el parpadeo.
 
+<img width="280" height="282" alt="image" src="https://github.com/user-attachments/assets/81de5ad9-d221-427c-9301-bcb8ffadb1a4" />
+
 3. ¿Cuáles son los pines de los LEDs en el semáforo?
 LED rojo → pin 2
 LED verde → pin 4
@@ -325,11 +327,29 @@ Cables jumper: Realizan las conexiones entre los componentes.
 
 (4) Esquema del circuito
 
+<img width="677" height="334" alt="image" src="https://github.com/user-attachments/assets/f7b77f77-67b5-422b-854f-764984a07b10" />
+
 
 (5) How To + Código explicado
 
+<img width="785" height="595" alt="image" src="https://github.com/user-attachments/assets/7e759f25-3d19-4899-8d89-231a1b402bef" />
+
+
 
 (6) Imagen para la entrada del blog o proyecto
+
+6.1 Lo montamos como esta en el esquema del circuito, antes de empezar la prueba le hacemos un foto.
+
+<img width="960" height="713" alt="image" src="https://github.com/user-attachments/assets/f081fbc3-67e4-46d2-a491-5ea8d4e8b886" />
+
+
+6.2. Probamos a ver si funciona , funciona porque cuando le damos a button se enciende y cuando le damos a button se apaga.
+
+<img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/d982658b-0651-439f-927d-df059c280505" />
+
+
+<img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/edfb18e8-6ea7-46ab-8e74-9294a0f3ca79" />
+
 
 
 ### Capítulo 2.2 – Mini table Lamp
@@ -351,7 +371,23 @@ Cables jumper: Realizan las conexiones entre los componentes.
 
 (4) Esquema del circuito
 
+<img width="729" height="409" alt="image" src="https://github.com/user-attachments/assets/aee47903-671b-432b-a60e-27be9d1a438c" />
+
 
 (5) How To + Código explicado
 
+<img width="755" height="797" alt="image" src="https://github.com/user-attachments/assets/7f2b36a9-538b-4e0e-a51c-00685bcda256" />
+
+
 (6) Imagen para la entrada del blog o proyecto
+
+6.1 Después de montar le hacemos una foto y luego lo probamos.
+
+<img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/987189c0-1681-4cae-bbc6-f9df1277fd5e" />
+
+6.2. Ahora lo probamos
+
+<img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/cff8be5c-ed46-4481-ac8f-0ba8800cd80c" />
+
+<img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/c86a4ba0-2e6c-4d82-a80e-a1c199cc903a" />
+ 
