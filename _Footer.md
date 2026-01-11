@@ -330,6 +330,15 @@ Cables jumper: Realizan las conexiones entre los componentes.
 <img width="677" height="334" alt="image" src="https://github.com/user-attachments/assets/f7b77f77-67b5-422b-854f-764984a07b10" />
 
 
+Explicacion del codigo
+
+Este código de Arduino controla un LED usando un button , cuando presionamos el button, el LED se enciende; cuando lo sueltas se apaga. Se utiliza para aprender los fundamentos de entrada/salida digital en microcontroladores, cómo configurar pines y leer estados en tiempo real.
+
+El código define dos pines PIN_LED (pin 2) para el LED y PIN_BUTTON (pin 13) para el button. La función setup () configura el pin del LED como salida (OUTPUT) y el button como entrada (INPUT), preparando el hardware para su uso.
+
+La función loop() se ejecuta continuamente y lee el estado del button digitalREAD(PIN_BUTTON). Si el button está presionado (lee LOW, típico en circuitos con resistencia pull-up), enciende el LED como digitalWrite(PIN_LEED, HIGH); si no , lo apaga (LOW).
+
+
 (5) How To + Código explicado
 
 <img width="785" height="595" alt="image" src="https://github.com/user-attachments/assets/7e759f25-3d19-4899-8d89-231a1b402bef" />
@@ -377,6 +386,16 @@ Cables jumper: Realizan las conexiones entre los componentes.
 (5) How To + Código explicado
 
 <img width="755" height="797" alt="image" src="https://github.com/user-attachments/assets/7f2b36a9-538b-4e0e-a51c-00685bcda256" />
+
+Este código de Arduino implementa un control tipo "lámpara de mesa" para un LED mediante un botón: cada pulsación invierte el estado del LED (enciende si está apagado, y viceversa). A diferencia del código anterior (que seguía el botón en tiempo real), este usa un mecanismo de debounce y detección de flanco para toggle, evitando activaciones múltiples accidentales.
+
+Agrega un delay(20) inicial y final para debounce (elimina rebotes del botón), una verificación doble del estado LOW del botón (típico con pull-up), y un while que espera a que se suelte el botón antes de continuar. La función reverseGPIO(pin) invierte el estado actual del pin con !digitalRead(pin), logrando el efecto toggle.
+
+Detecta botón presionado (LOW).
+Espera 20ms y confirma (debounce).
+Invierte LED con reverseGPIO.
+Espera a soltar botón (while LOW), más 20ms de debounce.
+Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 
 (6) Imagen para la entrada del blog o proyecto
