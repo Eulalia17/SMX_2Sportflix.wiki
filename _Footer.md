@@ -330,6 +330,12 @@ Cables jumper: Realizan las conexiones entre los componentes.
 <img width="677" height="334" alt="image" src="https://github.com/user-attachments/assets/f7b77f77-67b5-422b-854f-764984a07b10" />
 
 
+
+(5) How To + Código explicado
+
+<img width="785" height="595" alt="image" src="https://github.com/user-attachments/assets/7e759f25-3d19-4899-8d89-231a1b402bef" />
+
+
 Explicacion del codigo
 
 Este código de Arduino controla un LED usando un button , cuando presionamos el button, el LED se enciende; cuando lo sueltas se apaga. Se utiliza para aprender los fundamentos de entrada/salida digital en microcontroladores, cómo configurar pines y leer estados en tiempo real.
@@ -337,12 +343,6 @@ Este código de Arduino controla un LED usando un button , cuando presionamos el
 El código define dos pines PIN_LED (pin 2) para el LED y PIN_BUTTON (pin 13) para el button. La función setup () configura el pin del LED como salida (OUTPUT) y el button como entrada (INPUT), preparando el hardware para su uso.
 
 La función loop() se ejecuta continuamente y lee el estado del button digitalREAD(PIN_BUTTON). Si el button está presionado (lee LOW, típico en circuitos con resistencia pull-up), enciende el LED como digitalWrite(PIN_LEED, HIGH); si no , lo apaga (LOW).
-
-
-(5) How To + Código explicado
-
-<img width="785" height="595" alt="image" src="https://github.com/user-attachments/assets/7e759f25-3d19-4899-8d89-231a1b402bef" />
-
 
 
 (6) Imagen para la entrada del blog o proyecto
