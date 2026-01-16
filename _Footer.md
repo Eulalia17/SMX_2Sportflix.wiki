@@ -415,11 +415,45 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 ## Proyecto 5.1 Random Color Light (Luz de color aleatorio)
 
 ## Proyecto 5.2 RGB LED Controlado
+(1) Objetivo práctica
 
+(2) Preguntas de la actividad
+
+1. ¿Qué función tendría que dejar de utilizar para evitar el cambio aleatorio de los colores dentro del ciclo infinito? Explique qué hace dicha función
+
+2. Utilice al menos dos combinaciones de colores (RGB) no aleatorias y argumente por qué se observa la tendencia hacia un color determinado
+
+3. ¿Qué sucedería si utilizamos la función aleatoria pero regulamos los valores de random() pasando rangos concretos? ¿Sería una forma de regular la  
+    coloración del LED RGB?
+
+   Buscar información de cada función del script en: https://www.arduino.cc/reference/en/?
+   
+   setup()
+   Se ejecuta una sola vez al inicio del programa. Se utiliza para configurar los pines y los canales PWM.
+
+   loop()
+   Se ejecuta de forma infinita y es donde se controla el cambio de colores del LED RGB.
+
+   random()
+   Genera un número pseudoaleatorio dentro de un rango determinado. Se utiliza para variar los valores RGB.
+
+   ledcSetup()
+   Configura un canal PWM indicando la frecuencia y la resolución.
+
+   ledcAttachPin()
+   Asocia un pin físico del ESP32 a un canal PWM.
+
+   ledcWrite()
+   Envía un valor PWM a un canal, controlando el brillo del LED.
+
+   delay()
+   Introduce una pausa en la ejecución para que los cambios de color sean perceptibles.
 
 ## Proyecto 5.3 Luz de Color Degradado
 
-(1) Preguntas de la actividad
+(1) Objetivo práctica
+
+(2) Preguntas de la actividad
 
 Que observa tras cargar y correr el código del programa con respecto a lo que vimos antes. Explique la diferencia y argumente que es el gradiente y que es lo que hace (En el código) que en este ejercicio se pueda observar.
 
