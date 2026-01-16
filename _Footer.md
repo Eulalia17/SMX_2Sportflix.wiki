@@ -546,8 +546,8 @@ Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia.
 
 (1) Objetivo práctica
 
-    El objetivo de esta práctica es implementar transiciones suaves de color (gradiente) en un LED RGB, utilizando cálculos progresivos y funciones  
-    específicas para lograr un cambio continuo y fluido entre colores.
+El objetivo de esta práctica es implementar transiciones suaves de color (gradiente) en un LED RGB, utilizando cálculos progresivos y funciones  
+específicas para lograr un cambio continuo y fluido entre colores.
 
 (2) Preguntas de la actividad
 
