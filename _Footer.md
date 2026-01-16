@@ -411,3 +411,9 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 <img width="2040" height="1536" alt="image" src="https://github.com/user-attachments/assets/c86a4ba0-2e6c-4d82-a80e-a1c199cc903a" />
  
 # M12UF1A3-LED_RGB
+
+(1) Objetivo de la practica
+
+
+(2) Preguntas de la actividad
+
