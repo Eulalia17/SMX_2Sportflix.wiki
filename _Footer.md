@@ -412,8 +412,54 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
  
 # M12UF1A3-LED_RGB
 
-(1) Objetivo de la practica
+(1) Preguntas de la actividad
 
+1) Que observa tras cargar y correr el código del programa con respecto a lo que vimos antes.
+Explique la diferencia y argumente que es el gradiente y que es lo que hace (En el código)
+que en este ejercicio se pueda observar.
 
-(2) Preguntas de la actividad
+Al ejecutar el programa, el LED RGB cambia de color de forma suave y progresiva, no brusca como antes.
 
+El gradiente es una transición gradual entre colores, lograda porque los valores RGB se modifican poco a poco en el código, creando un efecto visual continuo.
+
+2) Explique que es el tipo de dato long y su diferencia con el int y porque se utiliza en el
+ejercicio.
+
+Long permite almacenar números más grandes que int.
+
+Se usa en este ejercicio porque los colores en formato hexadecimal (como 0xAABBCC) superan el límite de un int, evitando errores en el cálculo de los colores.
+
+3) Explique el funcionamiento de la función wheel de manera general.
+
+La función wheel() genera colores RGB a partir de un valor entre 0 y 255.
+Permite recorrer el espectro de colores de forma gradual, haciendo posible el efecto de degradado en el LED RGB.
+
+4) Busque en las referencias para que se utiliza la función ledcWrite() además indique cual es la salida de esta función y qué significado tiene en el código.
+
+ledcWrite() controla la intensidad PWM de cada color del LED RGB.
+No devuelve un valor visible, sino que regula el brillo (de 0 a 255), permitiendo mezclar colores y crear el degradado.
+
+Buscar información de cada función del script en: https://www.arduino.cc/reference/en/ ?
+
+setup()
+Se ejecuta una sola vez al iniciar el programa. Configura pines y PWM.
+
+loop()
+Se ejecuta continuamente. Controla el cambio de colores.
+
+ledcSetup()
+Configura el canal PWM (frecuencia y resolución).
+
+ledcAttachPin()
+Asocia un pin físico a un canal PWM.
+
+ledcWrite()
+Envía el valor PWM para controlar el brillo del LED.
+
+delay()
+Pausa la ejecución para que los cambios sean visibles.
+
+wheel()
+Genera colores RGB progresivos para el efecto gradiente.
+
+## Proyecto 5.1) Random Color Light (Luz de color aleatorio)
