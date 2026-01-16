@@ -416,8 +416,8 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 (1) Objetivo práctica
 
-    El objetivo de esta práctica es aprender a controlar un LED RGB mediante Arduino/ESP32, comprendiendo cómo funcionan los tres colores primarios  
-    (rojo, verde y azul) y cómo generar colores aleatorios utilizando programación y señales PWM.
+El objetivo de esta práctica es aprender a controlar un LED RGB mediante Arduino/ESP32, comprendiendo cómo funcionan los tres colores primarios  
+(rojo, verde y azul) y cómo generar colores aleatorios utilizando programación y señales PWM.
 
 (2) Preguntas de la actividad
 
