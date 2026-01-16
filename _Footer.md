@@ -421,6 +421,9 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 1. ¿Qué función tendría que dejar de utilizar para evitar el cambio aleatorio de los colores dentro del ciclo infinito? Explique qué hace dicha función
 
+   La función es random().
+   Sirve para generar valores aleatorios para los colores RGB. Si se deja de usar, el LED mantiene colores fijos y controlados.
+
 2. Utilice al menos dos combinaciones de colores (RGB) no aleatorias y argumente por qué se observa la tendencia hacia un color determinado
 
 3. ¿Qué sucedería si utilizamos la función aleatoria pero regulamos los valores de random() pasando rangos concretos? ¿Sería una forma de regular la  
@@ -455,25 +458,26 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 (2) Preguntas de la actividad
 
-Que observa tras cargar y correr el código del programa con respecto a lo que vimos antes. Explique la diferencia y argumente que es el gradiente y que es lo que hace (En el código) que en este ejercicio se pueda observar.
+1) Que observa tras cargar y correr el código del programa con respecto a lo que vimos antes. Explique la diferencia y argumente que es el gradiente y que es lo que hace (En el código) que en este ejercicio se pueda observar.
 
 Al ejecutar el programa, el LED RGB cambia de color de forma suave y progresiva, no brusca como antes.
 
 El gradiente es una transición gradual entre colores, lograda porque los valores RGB se modifican poco a poco en el código, creando un efecto visual
 continuo.
 
-Explique que es el tipo de dato long y su diferencia con el int y porque se utiliza en el ejercicio.
+2) Explique que es el tipo de dato long y su diferencia con el int y porque se utiliza en el ejercicio.
 
 Long permite almacenar números más grandes que int.
 
 Se usa en este ejercicio porque los colores en formato hexadecimal (como 0xAABBCC) superan el límite de un int, evitando errores en el cálculo de los
 colores.
 
-Explique el funcionamiento de la función wheel de manera general.
+3) Explique el funcionamiento de la función wheel de manera general.
 
 La función wheel() genera colores RGB a partir de un valor entre 0 y 255. Permite recorrer el espectro de colores de forma gradual, haciendo posible el efecto de degradado en el LED RGB.
 
-Busque en las referencias para que se utiliza la función ledcWrite() además indique cual es la salida de esta función y qué significado tiene en el código.
+4) Busque en las referencias para que se utiliza la función ledcWrite() además indique cual es la salida de esta función y qué significado tiene en el  
+   código.
 
 ledcWrite() controla la intensidad PWM de cada color del LED RGB. No devuelve un valor visible, sino que regula el brillo (de 0 a 255), permitiendo mezclar colores y crear el degradado.
 
