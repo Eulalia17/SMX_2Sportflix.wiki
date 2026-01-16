@@ -414,7 +414,51 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 ## Proyecto 5.1 Random Color Light (Luz de color aleatorio)
 
+(1) Objetivo práctica
+
+(2) Preguntas de la actividad
+
+1) Analizar y entender la diferencia entre un LED normal a un LED RGB. Para esto pueden crear una pequeña tabla de dos Columnas, donde la cabecera de   
+   cada columna serán los dos tipos de LED analizados en clase y que tendrá dos filas asociadas a los elementos comunes y las diferencias entre ellos.
+
+   LED normal: Emite un solo color y solo se puede encender o apagar.
+
+   LED RGB: Integra tres LED (rojo, verde y azul) en uno solo y permite crear muchos colores variando su intensidad.
+
+2) Que ocurriría en caso de invertir los colores del LED RGB por ejemplo que el pin 4 (Rojo) vaya a la pata del LED G(Verde) y el pin 0 a la pata del LED  
+   R(Roja). Porque cree que pase esto argumente su respuesta.
+   
+   Los colores no se mostrarán correctamente.
+   
+   Por ejemplo, si el pin del rojo se conecta al verde, cuando el programa intente encender el rojo se encenderá el verde.
+   Esto ocurre porque cada pin controla un color concreto del LED.
+
+3) Que sucede si comentamos dentro de la función void loop{}, la llamada a la función setColor(red, green, blue). Argumente lo que observa, después de 
+   volver a compilar el código.
+
+   El LED deja de cambiar de color.
+   Esto sucede porque setColor() es la función que envía los valores RGB al LED. Sin ella, no se actualiza el color aunque el programa siga ejecutándose.
+   
+   Buscar información de cada función del script en: https://www.arduino.cc/reference/en/?
+
+   setup(): se ejecuta una vez y configura los pines
+
+   loop(): se repite continuamente
+
+   setColor(): establece el color del LED RGB
+
+   random(): genera valores aleatorios
+
+   ledcSetup(): configura el PWM
+
+   ledcAttachPin(): asigna el pin al canal PWM
+
+   ledcWrite(): controla el brillo del LED
+
+   delay(): pausa la ejecución
+
 ## Proyecto 5.2 RGB LED Controlado
+
 (1) Objetivo práctica
 
 (2) Preguntas de la actividad
