@@ -475,6 +475,14 @@ Cables de conexión / Protoboard: permiten montar el circuito sin soldadura.
 Explicación:
 Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia. El pin común se conecta a positivo o negativo según el tipo de LED. Arduino genera valores aleatorios para cada color, creando cambios de luz multicolor.
 
+(4) Esquema del circuito como se muestra mas abajo
+
+(5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(6) Video de la practica
+
+(7) Imagen para la entrada del blog o proyecto
+
 ## Proyecto 5.2 RGB LED Controlado
 
 (1) Objetivo práctica
@@ -542,6 +550,13 @@ Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia.
   Cada canal RGB se controla individualmente con valores fijos en vez de aleatorios. Esto permite obtener colores exactos y estudiar cómo la combinación  
   de intensidades determina el color final del LED.
 
+(4) Esquema del circuito como se muestra mas abajo
+
+(5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(6) Video de la practica
+
+(7) Imagen para la entrada del blog o proyecto
 ## Proyecto 5.3 Luz de Color Degradado
 
 (1) Objetivo práctica
@@ -604,3 +619,11 @@ Cables / Protoboard: permiten realizar el montaje de manera segura.
 
 Explicación:
 El microcontrolador cambia los valores de los canales RGB de forma incremental, usando la función wheel() para obtener una transición continua de colores. Esto produce el efecto de gradiente o cambio suave de luz, en lugar de cambios abruptos como en el proyecto 5.1.
+
+(4) Esquema del circuito como se muestra mas abajo
+
+(5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(6) Video de la practica
+
+(7) Imagen para la entrada del blog o proyecto
