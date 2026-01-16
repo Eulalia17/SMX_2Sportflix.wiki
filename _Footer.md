@@ -426,9 +426,18 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 2. Utilice al menos dos combinaciones de colores (RGB) no aleatorias y argumente por qué se observa la tendencia hacia un color determinado
 
+   Azul: RGB(0, 0, 255)
+   Predomina el azul porque solo ese canal está activo.
+
+   Amarillo: RGB(255, 255, 0)
+   Se obtiene al combinar rojo y verde en valores altos, sin azul.
+
+   El color resultante depende de la intensidad de cada canal RGB.
+
 3. ¿Qué sucedería si utilizamos la función aleatoria pero regulamos los valores de random() pasando rangos concretos? ¿Sería una forma de regular la  
     coloración del LED RGB?
-
+   El color sigue siendo aleatorio, pero con una tendencia a un color concreto.
+   Sí, es una forma de regular la coloración del LED manteniendo control sobre los tonos.
    Buscar información de cada función del script en: https://www.arduino.cc/reference/en/?
    
    setup()
