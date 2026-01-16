@@ -416,6 +416,9 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
 (1) Objetivo práctica
 
+    El objetivo de esta práctica es aprender a controlar un LED RGB mediante Arduino/ESP32, comprendiendo cómo funcionan los tres colores primarios  
+    (rojo, verde y azul) y cómo generar colores aleatorios utilizando programación y señales PWM.
+
 (2) Preguntas de la actividad
 
 1) Analizar y entender la diferencia entre un LED normal a un LED RGB. Para esto pueden crear una pequeña tabla de dos Columnas, donde la cabecera de   
@@ -460,6 +463,9 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 ## Proyecto 5.2 RGB LED Controlado
 
 (1) Objetivo práctica
+
+   El objetivo de esta práctica es controlar de forma precisa los valores RGB del LED, eliminando la aleatoriedad para obtener colores específicos,   
+   entendiendo cómo la combinación de intensidades influye en el color final mostrado.
 
 (2) Preguntas de la actividad
 
@@ -508,6 +514,9 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 ## Proyecto 5.3 Luz de Color Degradado
 
 (1) Objetivo práctica
+
+    El objetivo de esta práctica es implementar transiciones suaves de color (gradiente) en un LED RGB, utilizando cálculos progresivos y funciones  
+    específicas para lograr un cambio continuo y fluido entre colores.
 
 (2) Preguntas de la actividad
 
