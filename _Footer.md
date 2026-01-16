@@ -460,6 +460,21 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
 
    delay(): pausa la ejecución
 
+   (3) Material y explicación de cada componente
+   
+Materiales:
+
+LED RGB de cátodo común: permite mezclar rojo, verde y azul para obtener distintos colores.
+
+Resistencias (220Ω-330Ω): limitan la corriente que pasa por cada LED y evitan que se queme.
+
+ESP32 / Arduino: microcontrolador que envía señales para controlar el LED.
+
+Cables de conexión / Protoboard: permiten montar el circuito sin soldadura.
+
+Explicación:
+Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia. El pin común se conecta a positivo o negativo según el tipo de LED. Arduino genera valores aleatorios para cada color, creando cambios de luz multicolor.
+
 ## Proyecto 5.2 RGB LED Controlado
 
 (1) Objetivo práctica
@@ -511,6 +526,22 @@ Esto simula un interruptor real, donde un pulido basta para cambiar estado.
    delay()
    Introduce una pausa en la ejecución para que los cambios de color sean perceptibles.
 
+   (3) Material y explicación de cada componente
+   
+   Materiales:
+
+   LED RGB de cátodo común: permite controlar de manera precisa el color.
+
+   Resistencias (220Ω-330Ω): protegen cada canal del LED.
+
+   ESP32 / Arduino: controla el brillo de cada color mediante PWM.
+
+   Cables / Protoboard: para el montaje del circuito.
+
+   Explicación:
+  Cada canal RGB se controla individualmente con valores fijos en vez de aleatorios. Esto permite obtener colores exactos y estudiar cómo la combinación  
+  de intensidades determina el color final del LED.
+
 ## Proyecto 5.3 Luz de Color Degradado
 
 (1) Objetivo práctica
@@ -558,3 +589,18 @@ ledcWrite() Envía el valor PWM para controlar el brillo del LED.
 delay() Pausa la ejecución para que los cambios sean visibles.
 
 wheel() Genera colores RGB progresivos para el efecto gradiente.
+
+(3) Material y explicación de cada componente
+
+Materiales:
+
+LED RGB de cátodo común: para generar transiciones suaves entre colores.
+
+Resistencias (220Ω-330Ω): evitan sobrecarga en los LEDs.
+
+ESP32 / Arduino: envía valores progresivos de color mediante PWM para crear el gradiente.
+
+Cables / Protoboard: permiten realizar el montaje de manera segura.
+
+Explicación:
+El microcontrolador cambia los valores de los canales RGB de forma incremental, usando la función wheel() para obtener una transición continua de colores. Esto produce el efecto de gradiente o cambio suave de luz, en lugar de cambios abruptos como en el proyecto 5.1.
