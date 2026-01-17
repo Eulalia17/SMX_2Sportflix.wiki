@@ -477,11 +477,43 @@ Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia.
 
 (4) Esquema del circuito como se muestra mas abajo
 
+<img width="632" height="359" alt="image" src="https://github.com/user-attachments/assets/99133550-ae8d-49d3-85dc-26a7561bc1d1" />
+
+
 (5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+<img width="850" height="675" alt="image" src="https://github.com/user-attachments/assets/c7b228b0-28ad-4c15-bea4-8a3f9585526e" />
+
+La explicación del codigo:
+
+Encabezado del programa el comentario. Nos informa no afecta al funcionamiento del programa. Sirve para documentar el código:nombre, propósito, aoutor y fecha.
+
+Definición de pines de LED RGB. ledPins es un arreglo contastente de tipo byte. Contiene los pines fisicos del microcontrolador conectados a:ledPins[0] --> Rojo; ledPins[1] --> Verde; ledPins[2] --> Azul. const isgnifica que no se puede modificar.
+
+Canales PWM (LEDC). Define los canales PWM usados por el ESP32. Cada color tiene su porpio canal: canal 0 --> Rojo; canal 1 --> Verde; canal 2 --> Azul. En ESP32 , el canal PWM es idependiente del pin.
+
+Variables de color. Variables enteras que almacenan la intensidad de cada color. Valores entre 0 y 255: 0 --> apagado. 255 --> máximo brillo.
+
+Función setup (). Se ejecuta una sola vez al iniciar el programa.Recorre los 3 colores (R,G,B). Para cada uno --> Asigna un canal PWM. Configura --> Frecuencia 1000 HZ. Resolución 8 bits -->  valores de 0 a 255.
+
+Función loop(). Se ejcuta en bucle infinito. Genera valores aleatorios --> random(0,255) --> números entre 0 y 255. Asigna un color RGB aleatorio. Llama a setColor() para mostrarlo. Espera 200ms antes de cambiar de color.
+
+Funcion setColor(). Ajusta el brillo de cada color del LED RGB. El led es de ánodo común. 0 --> LED encendido. 255 --> LED apagado. Por eso se invierte el valor. Si quieres mucho rojo (r = 255) --> PWM = 0. Si quieres poco rojo (r = 0) --> PWM = 255.
+
+Flujo general del programa. Se configuran los pines y canales PWM. Se generan colores RGB aleatorios. Se ajusta el brillo de cada color. El LED cambia de color continuamente.
 
 (6) Video de la practica
 
 (7) Imagen para la entrada del blog o proyecto
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/460b85ce-a1cc-4c45-955b-553ca4eb8609" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/213f53fa-317c-4d69-917d-0b1019fe2917" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/7bb9c8aa-7030-48bb-8f9b-e9305923002d" />
+
 
 ## Proyecto 5.2 RGB LED Controlado
 
@@ -552,8 +584,39 @@ Cada pin del LED RGB se conecta a un pin PWM del ESP32 mediante una resistencia.
 
 (4) Esquema del circuito como se muestra mas abajo
 
+<img width="675" height="372" alt="image" src="https://github.com/user-attachments/assets/ceb2e7bc-bf55-4f72-b9e9-598f42294395" />
+
+
 (5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
+<img width="766" height="842" alt="image" src="https://github.com/user-attachments/assets/e7de86f8-8aea-4046-8de4-6b2c615a18ae" />
+
+5.1 Definición de pines y canales PWM
+    ¿Qué hacen? 
+          ledPins[]: arreglo con los pines GPIO conectado a:
+             15 --> Rojo
+             2 --> Verde
+             5 --> Azul
+          chns[]: canales PWM del ESP32.
+             Cada color usa un canal distinto.
+   En el ESP32:
+         Canal PWM ≠ Pin
+         Un canal se configura y luego se asigna a un pin.
+
+
+5.2 Función setup()
+    Explicación paso a paso
+         Este código se ejecuta una sola vez al iniciar.
+         El for recorre los tres colores RGB:
+            ledcSetup(chns[i], 1000, 8);
+         Configura el canal PWM:
+            Frecuencia: 1000 Hz
+            Resolución: 8 bits (valores de 0 a 255)
+            ledcAttachPin(ledPins[i], chns[i]);
+            Asocia ese canal PWM a un físico.
+
+
+5.3 Función loop()
 (6) Video de la practica
 
 (7) Imagen para la entrada del blog o proyecto
