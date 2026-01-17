@@ -617,9 +617,79 @@ Flujo general del programa. Se configuran los pines y canales PWM. Se generan co
 
 
 5.3 Función loop()
+    ¿Qué hace?
+         Recorre valores de 0 a 255
+         Para cada valor:
+                   Calcula un color usando wheel(i)
+                   Envía ese color al LED
+                   Espera 20 ms
+         Un efecto arcoíris suave, cambiando gradualmente de color.
+
+
+5.4 Función setColor()
+    ¿Qué hace?
+         Recibe un número long que contiene el color RGB: 0xRRGGBB
+     Descomposición del color
+     
+    Operación | Resultado
+                -- | --
+         rgb >> 16 | Rojo
+          rgb >> 8 | Verde
+          rgb >> 0 | Azul
+            & 0xFF | Extrae solo 8 bits
+     ¿Por qué 255 - valor?
+         LED ánodo común:
+        PWM | Estado
+         -- | --
+          0 | Encendido
+        255 | Apagado
+
+
+5.5 Función wheel()
+             Limita pos a un valor entre 0–255.
+
+5.6 Primer tramo (Rojo → Verde)
+           Rojo baja
+           Verde sube
+           Azul = 0
+
+5.7 Segundo tramo (Verde → Azul)
+            Verde baja
+            Azul sube
+            Rojo = 0
+
+5.8 Tercer tramo (Azul → Rojo)
+           Azul baja
+           Rojo sube
+           Verde = 0
+          🎨 Esto crea un ciclo completo de colores tipo arcoíris.
+
+
+5.9 Flujo general del programa
+          Configura PWM para R, G y B
+          Recorre 0–255
+          Genera colores RGB graduales
+          Aplica PWM invertido (ánodo común)
+          Produce un efecto arcoíris continuo
+
+
+
 (6) Video de la practica
 
 (7) Imagen para la entrada del blog o proyecto
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/a6574c23-c656-4338-a141-96bbd688f771" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/c8855990-300f-48e5-a431-6d450118e70a" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/2261638f-ca65-4c26-9f5e-d2bf929355b0" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/db8381f3-105a-4887-a0e4-070ab6156950" />
+
+
 ## Proyecto 5.3 Luz de Color Degradado
 
 (1) Objetivo práctica
@@ -685,8 +755,60 @@ El microcontrolador cambia los valores de los canales RGB de forma incremental, 
 
 (4) Esquema del circuito como se muestra mas abajo
 
+<img width="648" height="352" alt="image" src="https://github.com/user-attachments/assets/48a3b7e1-f240-4eb3-9903-4d179655abc4" />
+
+
 (5) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+<img width="643" height="842" alt="image" src="https://github.com/user-attachments/assets/10cf5fdb-8269-453b-92d9-51f310cde358" />
+
+Este código está diseñado para controlar un LED RGB utilizando un microcontrolador ESP32. Su función principal es crear un efecto de "rueda de colores" (arcoíris) que transiciona suavemente a través de todos los matices.
+
+Definición de Variables Globales
+En la parte superior, se definen los pines físicos y los canales de control:
+ledPins[]: Es un arreglo que contiene los números de los pines físicos del ESP32 donde están conectados los colores Rojo, Verde y Azul (pines 15, 2 y 5).
+chns[]: Define los canales de control PWM (Pulse Width Modulation). El ESP32 usa canales internos (0, 1 y 2) para gestionar la intensidad de cada pin de forma independiente.
+
+Configuración: void setup()
+Esta función se ejecuta una sola vez al encender el dispositivo.
+ledcSetup(canal, frecuencia, resolución): Configura el control de los LEDs. Aquí usa una frecuencia de 1000 Hz y una resolución de 8 bits. Una resolución de 8 bits significa que puedes variar la intensidad del LED en un rango de 0 a 255.
+ledcAttachPin(pin, canal): Vincula el pin físico del LED con el canal de control configurado previamente.
+
+El Bucle Principal: void loop()
+Es el corazón del programa que se repite infinitamente.
+Recorre un ciclo de 0 a 255.
+Para cada número (i), llama a la función wheel(i) para obtener un color y luego lo envía a setColor().
+delay(20): Controla la velocidad de la transición. Si lo aumentas, los colores cambiarán más lento.
+
+Función de Salida: void setColor(long rgb)
+Esta función recibe un número de 24 bits que representa el color (formato RGB) y lo aplica a los LEDs.
+Bit Shifting (>>): El código utiliza desplazamientos de bits para separar el número largo en tres componentes individuales:
+rgb >> 16: Extrae el componente Rojo.
+rgb >> 8: Extrae el componente Verde.
+rgb >> 0: Extrae el componente Azul.
+255 - ...: Esta resta sugiere que el LED es de Ánodo Común (se apaga con valores altos y se enciende con valores bajos).
+
+. El Generador de Colores: long wheel(int pos)
+Es una función matemática que convierte un solo número (0-255) en un color del arcoíris. Divide el espectro en tres partes:
+0-84: Transición de Rojo a Verde.
+85-169: Transición de Verde a Azul.
+170-255: Transición de Azul a Rojo.
+Retorna un valor de tipo long que empaqueta los tres colores en una sola variable para que setColor pueda procesarlos.
+
 
 (6) Video de la practica
 
 (7) Imagen para la entrada del blog o proyecto
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/b7e162e6-e388-457b-a8e9-23192b487281" />
+
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/62167530-56a5-4a24-83f2-c49434e93c73" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/55fae086-debe-4bc9-9552-ab768992b067" />
+
+
+<img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/ef1366de-9d64-4c8f-b814-b5268fe54c59" />
