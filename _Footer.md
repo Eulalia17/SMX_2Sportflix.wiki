@@ -819,3 +819,13 @@ Retorna un valor de tipo long que empaqueta los tres colores en una sola variabl
 ## Proyecto Led BAR
 
 ### (1) Objetivo de la practica
+
+### (2) Material y explicacion de cada componente
+
+### (3) Esquema del circuito como se muestra mas abajo
+
+### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+### (5) Video de la practica
+
+### (6) Imagen para la entrada del blog o proyecto
