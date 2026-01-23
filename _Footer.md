@@ -812,3 +812,6 @@ Retorna un valor de tipo long que empaqueta los tres colores en una sola variabl
 
 
 <img width="1536" height="2040" alt="image" src="https://github.com/user-attachments/assets/ef1366de-9d64-4c8f-b814-b5268fe54c59" />
+
+
+# M12UF1A4 - LED BAR
