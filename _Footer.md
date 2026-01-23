@@ -824,6 +824,18 @@ El objetivo de esta práctica es aprender a controlar una barra de LEDs utilizan
 
 ### (2) Material y explicación de cada componente
 
+ESP32 Wrover: Microcontrolador encargado de ejecutar el programa y controlar las salidas digitales.
+
+Barra LED (10 LEDs): Componente que integra 10 LEDs independientes en un solo encapsulado.
+
+Resistencias de 220 Ω (10 unidades): Limitan la corriente que pasa por cada LED para evitar que se quemen.
+
+Pulsador: Permite la interacción del usuario con el circuito.
+
+Protoboard: Facilita el montaje del circuito sin necesidad de soldar.
+
+Cables jumper: Conectan los diferentes componentes entre sí.
+
 ### (3) Esquema del circuito como se muestra mas abajo
 
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
