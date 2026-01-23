@@ -820,7 +820,9 @@ Retorna un valor de tipo long que empaqueta los tres colores en una sola variabl
 
 ### (1) Objetivo de la practica
 
-### (2) Material y explicacion de cada componente
+El objetivo de esta práctica es aprender a controlar una barra de LEDs utilizando Arduino (ESP32 Wrover), comprendiendo el funcionamiento de las salidas digitales, el uso de resistencias limitadoras y la programación de efectos de iluminación. En concreto, se implementa el efecto tipo “KITT” (movimiento de izquierda a derecha con rebote), y se amplía el proyecto añadiendo un botón para el control secuencial de los LEDs.
+
+### (2) Material y explicación de cada componente
 
 ### (3) Esquema del circuito como se muestra mas abajo
 
