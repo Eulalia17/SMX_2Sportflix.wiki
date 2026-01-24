@@ -838,8 +838,154 @@ Cables jumper: Conectan los diferentes componentes entre sí.
 
 ### (3) Esquema del circuito como se muestra mas abajo
 
+<img width="559" height="261" alt="image" src="https://github.com/user-attachments/assets/3f60c26a-1394-4d5a-87e4-8001310cbbc2" />
+
+
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+/**********************************************************************
+  Filename    : FlowingLight
+  Description : Using ledbar to demonstrate flowing lamp.
+  Auther      : www.freenove.com
+  Modification: 2024/06/18
+**********************************************************************/
+byte ledPins[] = {15,2,0,4,5,18,19,21,22};
+int ledCounts;
+
+void setup() {
+  ledCounts = sizeof(ledPins);
+  for (int i = 0; i < ledCounts; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int i = 0; i < ledCounts; i++) {
+    digitalWrite(ledPins[i], HIGH);
+    delay(100);
+    digitalWrite(ledPins[i], LOW);
+  }
+  for (int i = ledCounts - 1; i > -1; i--) {
+    digitalWrite(ledPins[i], HIGH);
+    delay(100);
+    digitalWrite(ledPins[i], LOW);
+  }
+}
+
+¿Qué hace este programa?
+Esta código enciende una serie de LEDs uno por uno en secuencia hacia adelante y luego hacia atrás , creando un efecto de "luz corriendo" (flowing light), como los paneles de luces decorativos.
+
+4.1. Variables y arreglos
+byte ledPins[]
+
+Es un arreglo (array) que guarda los números de los pines donde están conectados los LEDs.
+
+byte ledPins[] = {15,2,0,4,5,18,19,21,22};
+
+🔹 byte → tipo de dato pequeño (0–255).
+🔹 ledPins[] → nombre del arreglo.
+🔹 Dentro están los pines físicos del microcontrolador.
+
+Esto permite manejar muchos LEDs sin crear una variable para cada uno.
+
+int ledCounts;
+
+Guarda cuántos LEDs hay.
+
+Se calcula después en setup():
+
+ledCounts = sizeof(ledPins);
+
+sizeof() devuelve el tamaño en bytes del arreglo.
+Como byte ocupa 1 byte → el resultado es 9.
+
+Entonces: Hay 9 LEDs.
+
+4.2. Función setup()
+
+void setup() {
+  ledCounts = sizeof(ledPins);
+  for (int i = 0; i < ledCounts; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+Qué es setup()?
+
+Es una función especial de Arduino que: Se ejecuta una sola vez al encender la placa.
+
+Bucle for
+for (int i = 0; i < ledCounts; i++) {
+Este bucle:
+🔁 Empieza en i = 0
+🔁 Termina en i < ledCounts
+🔁 Avanza de 1 en 1
+
+pingMode()
+pinMode(ledPins[i], OUTPUT);
+Configura cada pin como salida para poder encender LEDs.
+
+Como i cambia, se recorren todos los pines del arreglo.
+
+Ejemplo:
+
+i	ledPins[i]
+0	15
+1	2
+2	0
+3	4
+...	...
+
+4.3 Función loop()
+void loop() {
+Esta función: ♻ Se repite infinitamente mientras la placa esté encendida.
+
+Primer recorrido: adelante
+for (int i = 0; i < ledCounts; i++) {
+  digitalWrite(ledPins[i], HIGH);
+  delay(100);
+  digitalWrite(ledPins[i], LOW);
+}
+
+📌 ¿Qué hace?
+Enciende los LEDs desde el primero hasta el último.
+
+🔧 Funciones usadas: digitalWrite(pin, HIGH)
+
+Enciende el LED.
+delay(100)
+
+Espera 100 milisegundos (0.1 segundos).
+digitalWrite(pin, LOW)
+
+Apaga el LED.
+
+Segundo recorrido: hacia atrás
+for (int i = ledCounts - 1; i > -1; i--) {
+Este bucle:
+🔄 Empieza desde el último LED
+🔄 Va retrocediendo
+🔄 Termina en el primero
+
+Hace exactamente lo mismo:
+➡ enciende
+➡ espera
+➡ apaga
+pero en orden inverso.
+
+4.4 Resumen rápido del funcionamiento
+1️⃣ Se guardan los pines en un arreglo.
+2️⃣ Se calcula cuántos LEDs hay.
+3️⃣ Se configuran como salida.
+4️⃣ En el loop:se encienden uno por uno hacia adelante luego hacia atrás
+5️⃣ El ciclo se repite.
 
 ### (5) Video de la practica
 
 ### (6) Imagen para la entrada del blog o proyecto
+
+<img width="800" height="1200" alt="image" src="https://github.com/user-attachments/assets/2fb6b464-aa8d-4803-a933-1de5a1afb0d9" />
+
+<img width="800" height="533" alt="image" src="https://github.com/user-attachments/assets/0a6e7eaa-34d6-4e33-a325-bad8384d6768" />
+
+
