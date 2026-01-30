@@ -991,27 +991,39 @@ pero en orden inverso.
 
 # A5 - Serial IO
 
+### 6.1 Serial communication
+
 ### (1) Objetivo de la práctica
 
-El objetivo de la práctica es aprender a usar la comunicación serial en un ESP32 para enviar y recibir datos desde el ordenador y mostrarlos en una pantalla LCD1602 mediante I2C. Como ampliación, se desarrolla una estación meteorológica básica con un sensor DHT11 para medir y visualizar temperatura y humedad tanto en el monitor serie como en la pantalla LCD.
+### (2) Material y explicación de cada componente
 
-### (2) Material y explicacion de cada componente
+### (3) Esquema del circuito como se muestra mas abajo
 
-ESP32
+### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
-Microcontrolador principal que lee los datos del sensor y los envía al monitor serial y a la pantalla LCD.
+### (5) Video de la practica
 
-Pantalla LCD1602 (I2C)
+### (6) Imagen para la entrada del blog o proyecto
 
-Pantalla de 16×2 caracteres que muestra información. El uso de I2C permite conectarla al ESP32 usando solo cuatro pines: VCC, GND, SDA y SCL.
+### 6.2 Panel LCD1602 
 
-Sensor DHT11
+### (1) Objetivo de la práctica
 
-Sensor digital encargado de medir la temperatura y la humedad ambiental.
+### (2) Material y explicación de cada componente
 
-Cables jumper
+### (3) Esquema del circuito como se muestra mas abajo
 
-Se utilizan para realizar las conexiones entre el ESP32, la pantalla LCD y el sensor.
+### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+### (5) Video de la practica
+
+### (6) Imagen para la entrada del blog o proyecto
+
+### 6.3 Crear una estación meteorológica y recuperar los datos
+
+### (1) Objetivo de la práctica
+
+### (2) Material y explicación de cada componente
 
 ### (3) Esquema del circuito como se muestra mas abajo
 
