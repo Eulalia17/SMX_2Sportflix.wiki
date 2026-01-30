@@ -999,6 +999,8 @@ pero en orden inverso.
 
 ### (3) Esquema del circuito como se muestra mas abajo
 
+<img width="552" height="136" alt="image" src="https://github.com/user-attachments/assets/42d974a7-bd6a-4385-9cbf-ddeed7acc0e4" />
+
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
 ### (5) Video de la practica
