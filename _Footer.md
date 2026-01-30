@@ -1043,6 +1043,37 @@ void loop() {
 
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
+#include <Wire.h> 
+#include <LiquidCrystal_I2C.h>
+
+// La dirección I2C suele ser 0x27 o 0x3F [cite: 32, 101]
+// Definimos 16 columnas y 2 filas para el modelo LCD1602 [cite: 32, 99]
+LiquidCrystal_I2C lcd(0x27, 16, 2); 
+
+void setup() {
+  // Inicializamos la comunicación I2C con los pines SDA y SCL del ESP32
+  // Por defecto en ESP32 son GPIO 21 (SDA) y GPIO 22 (SCL)
+  lcd.init();          
+  
+  // Encendemos la retroiluminación [cite: 34]
+  lcd.backlight();     
+  
+  // Ubicamos el cursor en la primera línea
+  lcd.setCursor(0, 0); 
+  lcd.print("Hola SMX!"); // Función para escribir en pantalla [cite: 38, 117]
+  
+  // Ubicamos el cursor en la segunda línea
+  lcd.setCursor(0, 1);
+  lcd.print("ESP32 LCD Test");
+}
+
+void loop() {
+  // Ejemplo para la pregunta de desplazamiento (scroll) [cite: 38, 118]
+  // Desplaza el contenido hacia la izquierda
+  lcd.scrollDisplayLeft(); 
+  delay(500); // Velocidad del desplazamiento
+}
+
 ### (5) Video de la practica
 
 ### (6) Imagen para la entrada del blog o proyecto
