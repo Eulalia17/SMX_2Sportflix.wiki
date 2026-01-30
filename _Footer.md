@@ -1033,6 +1033,9 @@ void loop() {
 
 ### (6) Imagen para la entrada del blog o proyecto
 
+<img width="1391" height="784" alt="image" src="https://github.com/user-attachments/assets/4a6f0e41-9708-42dc-a23b-dfb0e8d0d871" />
+
+
 ### 6.2 Panel LCD1602 
 
 ### (1) Objetivo de la práctica
