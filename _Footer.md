@@ -1040,9 +1040,41 @@ void loop() {
 
 ### (1) Objetivo de la práctica
 
+El objetivo de esta práctica es:
+
+Aprender a utilizar una pantalla LCD1602 (16 columnas × 2 filas).
+
+Mostrar texto y números usando Arduino / ESP32.
+
+Comprender la comunicación mediante el bus I2C.
+
+Conocer las funciones básicas de control de la pantalla.
+
+Practicar el desplazamiento de mensajes (scroll).
+
 ### (2) Material y explicación de cada componente
 
+Arduino / ESP32
+
+Microcontrolador que envía la información a la pantalla.
+
+🔹 Pantalla LCD1602 con módulo I2C
+
+Pantalla de cristal líquido capaz de mostrar 32 caracteres.
+
+Incluye un adaptador I2C para reducir el número de cables necesarios.
+
+🔹 Cables Dupont
+
+Permiten realizar las conexiones.
+
+🔹 Protoboard
+
+Base para montar el circuito sin soldar.
+
 ### (3) Esquema del circuito como se muestra mas abajo
+
+<img width="512" height="262" alt="image" src="https://github.com/user-attachments/assets/ba43ff08-4288-420f-a68d-0088b49a5fb1" />
 
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
@@ -1085,11 +1117,246 @@ void loop() {
 
 ### (1) Objetivo de la práctica
 
+El objetivo de esta práctica es:
+
+Construir una estación meteorológica básica.
+
+Medir:
+
+🌡️ Temperatura
+
+💧 Humedad
+
+Mostrar los valores en una pantalla LCD 16x2 con interfaz I2C.
+
+Aprender a:
+
+Usar sensores digitales.
+
+Comunicarse por protocolo I2C.
+
+Leer datos y mostrarlos en tiempo real.
+
+Detectar errores de lectura del sensor.
+
+
 ### (2) Material y explicación de cada componente
+
+🔹 ESP32 / Arduino compatible
+
+Microcontrolador que ejecuta el programa y controla todos los dispositivos.
+
+🔹 Sensor DHT11
+
+Sensor digital que mide:
+
+Temperatura (°C)
+
+Humedad relativa (%)
+
+Se comunica con un solo pin de datos.
+
+🔹 Pantalla LCD 16x2 con I2C
+
+Pantalla para mostrar información.
+
+Ventaja del I2C:
+
+Usa solo 2 cables:
+
+SDA → datos
+
+SCL → reloj
+
+🔹 Cables Dupont
+
+Para realizar las conexiones.
+
+🔹 Protoboard
+
+Para montar el circuito sin soldar.
 
 ### (3) Esquema del circuito como se muestra mas abajo
 
+<img width="553" height="326" alt="image" src="https://github.com/user-attachments/assets/0fe2c39e-c0a3-4881-b03a-f19af3619ea2" />
+
+
 ### (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include "DHTesp.h"
+
+#define SDA 14 //Define SDA pins
+#define SCL 13 //Define SCL pins
+DHTesp dht; // create dht object
+LiquidCrystal_I2C lcd(0x27,16,2); //initialize the LCD
+int dhtPin = 21; // the number of the DHT11 sensor pin
+
+void setup() {
+Wire.begin(SDA, SCL); // attach the IIC pin
+if (!i2CAddrTest(0x27)) {
+lcd = LiquidCrystal_I2C(0x3F, 16, 2);
+}
+lcd.init(); // LCD driver initialization
+lcd.backlight(); // Open the backlight
+dht.setup(dhtPin, DHTesp::DHT11); //attach the dht pin and initialize it
+}
+
+void loop() {
+// read DHT11 data and save it
+flag:TempAndHumidity DHT = dht.getTempAndHumidity();
+if (dht.getStatus() != 0) { //Determine if the read is successful, and if it fails, go back to flag and re-read the data
+goto flag;
+}
+lcd.setCursor(0, 0); //set the cursor to column 0, line 1
+lcd.print("Temperature:"); //display the Humidity on the LCD1602
+lcd.print(DHT.temperature);
+lcd.setCursor(0, 1); //set the cursor to column 0, line 0
+lcd.print("Humidity :"); //display the Humidity on the LCD1602
+lcd.print(DHT.humidity);
+delay(2000);
+}
+
+bool i2CAddrTest(uint8_t addr) {
+Wire.beginTransmission(addr);
+if (Wire.endTransmission() == 0) {
+return true;
+}
+return false;
+}
+
+Librerías utilizadas
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include "DHTesp.h"
+
+🔹 Wire.h
+
+Permite usar el protocolo I2C.
+
+🔹 LiquidCrystal_I2C.h
+
+Controla la pantalla LCD.
+
+🔹 DHTesp.h
+
+Controla sensores DHT con ESP32.
+
+📌 Definición de pines y objetos
+#define SDA 14
+#define SCL 13
+
+
+Se definen los pines para I2C.
+
+DHTesp dht;
+
+
+Crea el objeto del sensor DHT.
+
+LiquidCrystal_I2C lcd(0x27,16,2);
+
+
+Inicializa la pantalla con dirección 0x27, tamaño 16 columnas y 2 filas.
+
+int dhtPin = 21;
+
+
+Pin donde está conectado el DHT11.
+
+⚙️ Función setup()
+
+Se ejecuta una sola vez al iniciar la placa.
+
+Wire.begin(SDA, SCL);
+
+
+Inicializa el bus I2C con los pines indicados.
+
+🔍 Comprobación de dirección I2C
+if (!i2CAddrTest(0x27)) {
+  lcd = LiquidCrystal_I2C(0x3F, 16, 2);
+}
+
+
+👉 Algunas pantallas usan la dirección 0x27 y otras 0x3F.
+
+Si no responde 0x27, prueba con 0x3F.
+
+lcd.init();
+lcd.backlight();
+
+
+Inicializa la pantalla y enciende la luz trasera.
+
+dht.setup(dhtPin, DHTesp::DHT11);
+
+
+Indica:
+
+Pin del sensor
+
+Tipo: DHT11
+
+🔁 Función loop()
+
+Se repite continuamente.
+
+📡 Lectura del sensor:
+flag:
+TempAndHumidity DHT = dht.getTempAndHumidity();
+
+
+Lee temperatura y humedad y los guarda en la variable DHT.
+
+❗ Control de error:
+if (dht.getStatus() != 0) {
+  goto flag;
+}
+
+
+Si falla la lectura, vuelve a intentarlo.
+
+👉 goto fuerza repetir la lectura (aunque normalmente se evita, aquí es educativo).
+
+🖥️ Mostrar en pantalla:
+lcd.setCursor(0, 0);
+lcd.print("Temperature:");
+lcd.print(DHT.temperature);
+
+
+Fila 1 → muestra la temperatura.
+
+lcd.setCursor(0, 1);
+lcd.print("Humidity :");
+lcd.print(DHT.humidity);
+
+
+Fila 2 → muestra la humedad.
+
+delay(2000);
+
+
+Actualiza cada 2 segundos.
+
+🔍 Función para detectar LCD I2C
+bool i2CAddrTest(uint8_t addr) {
+  Wire.beginTransmission(addr);
+  if (Wire.endTransmission() == 0) {
+    return true;
+  }
+  return false;
+}
+
+
+Esta función:
+
+Intenta comunicarse con una dirección I2C.
+
+Si responde → devuelve true.
+
+Si no → false.
 
 ### (5) Video de la practica
 
