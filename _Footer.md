@@ -1112,6 +1112,8 @@ void loop() {
 
 ### (6) Imagen para la entrada del blog o proyecto
 
+<img width="677" height="507" alt="image" src="https://github.com/user-attachments/assets/b5ea3c1a-6758-48cb-a16e-8ea6c51bcc5d" />
+
 ### 6.3 Crear una estación meteorológica y recuperar los datos
 
 ### (1) Objetivo de la práctica
