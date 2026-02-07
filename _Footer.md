@@ -1035,6 +1035,7 @@ void loop() {
 
 <img width="1391" height="784" alt="image" src="https://github.com/user-attachments/assets/4a6f0e41-9708-42dc-a23b-dfb0e8d0d871" />
 
+<img width="902" height="509" alt="image" src="https://github.com/user-attachments/assets/839be9ee-9363-42f0-9773-40be6d5b0344" />
 
 ### 6.2 Panel LCD1602 
 
