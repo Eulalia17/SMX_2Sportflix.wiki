@@ -1625,6 +1625,159 @@ Configurar el ESP32 para que cree su propia red WiFi (Access Point) y permitir q
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
+1️⃣ Librerías
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <WebServer.h>
+
+📌 ¿Para qué sirven?
+WiFi.h → Control total del WiFi del ESP32.
+WiFiClient.h → Permite crear clientes TCP (útil para HTTP).
+WebServer.h → Permite crear servidor web.
+En este código aún no se usa el servidor, pero está preparado.
+
+🧠 Variables Globales
+char ssid[] = "RouterName";
+char password[] = "Password";
+
+👉 Credenciales del router al que el ESP32 se conectará en modo estación.
+char ssid_AP[] = "Router_AP";
+char passwd_AP[] = "Password_AP";
+
+👉 Credenciales del punto de acceso que el ESP32 creará.
+
+⚙️ Función setup()
+Se ejecuta una sola vez al iniciar.
+
+🔹 Inicialización
+Serial.begin(115200);
+
+Activa comunicación serial para depuración.
+
+📡 PARTE 1: Activar modo Access Point
+
+🔹 Desconectar WiFi anterior
+WiFi.disconnect();
+
+Evita conflictos si ya estaba conectado.
+
+🔹 Seleccionar modo WiFi
+WiFi.mode(WIFI_AP);
+
+⚠️ Aquí hay algo importante:
+Si quieres realmente AP + STA simultáneo, deberías usar:
+WiFi.mode(WIFI_AP_STA);
+
+Con WIFI_AP solamente, estás configurando solo modo AP inicialmente.
+
+🔹 Crear el AP
+boolean result = WiFi.softAP(ssid_AP, passwd_AP);
+
+Crea red WiFi.
+Devuelve true si fue exitoso.
+
+🔹 Verificación
+if(result){
+
+Si funciona:
+WiFi.softAPIP()
+
+Obtiene IP del AP.
+WiFi.softAPmacAddress()
+
+Obtiene MAC.
+
+🌐 PARTE 2: Activar modo Station
+
+🔹 Conectar al router
+WiFi.begin(ssid, password);
+
+Inicia conexión como cliente.
+
+🔹 Esperar conexión
+while (WiFi.status() != WL_CONNECTED){
+   delay(500);
+   Serial.print(".");
+}
+
+🔎 ¿Qué hace?
+WiFi.status() verifica estado.
+WL_CONNECTED significa conectado.
+El while crea un bucle hasta conectarse.
+
+🔹 Obtener IP asignada por el router
+WiFi.localIP();
+
+Esta es la IP que el router le asignó al ESP32.
+
+🔁 Función loop()
+void loop() {
+}
+
+Está vacía porque solo se configuran los modos WiFi.
+
+📊 Diferencia entre las dos IP
+Cuando corre correctamente, tendrás:
+
+<img width="408" height="140" alt="image" src="https://github.com/user-attachments/assets/9beb809c-92de-420f-9528-9947f0212d67" />
+
+🧩 Componentes del código explicados
+
+🔹 Variables
+char ssid[]
+boolean result
+
+Almacenan datos en memoria.
+
+🔹 Funciones importantes
+
+<img width="282" height="343" alt="image" src="https://github.com/user-attachments/assets/93f64fb6-2ec3-4616-ada4-3ab1eb3b54c1" />
+
+🔹 Estructura while
+while(condición){
+   código
+}
+
+Se ejecuta repetidamente mientras la condición sea verdadera.
+
+⚠️ Mejora recomendada
+Para que realmente funcione como AP + STA simultáneo, cambia:
+WiFi.mode(WIFI_AP);
+
+Por:
+WiFi.mode(WIFI_AP_STA);
+
+
+🧠 Flujo completo del programa
+Inicia Serial.
+Configura modo AP.
+Crea red WiFi.
+Muestra IP del AP.
+Cambia a modo estación.
+Se conecta al router.
+Muestra IP del router.
+Finaliza setup.
+
+🎯 ¿Para qué sirve este modo dual?
+Crear portal de configuración.
+Hacer repetidor WiFi.
+IoT que se conecta a internet y a usuarios locales.
+Puente entre red local y dispositivo.
+
+🚀 Resultado esperado en monitor serial
+Setting soft-AP ...
+Ready
+Soft-AP IP address = 192.168.4.1
+MAC address = XX:XX:XX:XX:XX
+
+Setting Station configuration ...
+Connecting to RouterName
+.....
+Connected, IP address:
+192.168.1.105
+Setup End
+
+
 (5) Video de la practica
 
 (6) Imagen para la entrada del blog o proyecto
