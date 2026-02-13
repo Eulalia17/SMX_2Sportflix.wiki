@@ -1035,6 +1035,33 @@ void loop() {
 
 <img width="902" height="509" alt="image" src="https://github.com/user-attachments/assets/839be9ee-9363-42f0-9773-40be6d5b0344" />
 
+### (7) Preguntas
+
+1. ¿Que aparece en el serial monitor?
+Primero un mensaje de bienvenida ("ESP32S3 iniciada!") y luego, cada segundo, el
+tiempo transcurrido desde que se encendió la placa (ej: "Tiempo desde ejecución:
+1.0 s").
+
+2. Pulsa los botones de boot+EN que hay en la placa de Arduino, ¿qué ocurre? Ahora
+pulsa solo EN, ¿qué ha ocurrido? ¿para qué nos puede servir esto?
+Al pulsarlos juntos, la placa entra en modo de descarga (download mode), lo que
+permite al ordenador escribir o "quemar" un nuevo programa en la memoria de la
+placa.
+
+Sirve para reiniciar (resetear) la placa. Reinicia el programa desde cero, ejecutando
+de nuevo el bloque setup(). Es útil para depurar errores.
+
+3. ¿Qué indica la línea de código “Serial.begin(115200);”?
+Configura la velocidad de transmisión de datos a 115200 baudios. Es necesario
+que el monitor de tu PC esté en la misma velocidad para leer los mensajes
+correctamente.
+
+4. Averigua que significa “%.1f s\n“.
+%.1f: Muestra un número decimal con un solo dígito después de la coma.
+s: Texto que indica "segundos".
+\n: Indica un salto de línea para que el siguiente mensaje no salga pegado al
+anterior.
+
 ### 6.2 Panel LCD1602 
 
 ### (1) Objetivo de la práctica
