@@ -1393,6 +1393,8 @@ Si no → false.
 
 # M12UF1A6-WIFI
 
+### 30.1 Station mode
+
 (1) Objetivo de la practica
 
 (2) Material y explicacion de cada componente
@@ -1560,3 +1562,9 @@ loop() queda vacío.
 (5) Video de la practica
 
 (6) Imagen para la entrada del blog o proyecto
+
+### 30.2 Access Point mode
+
+### 30.3 AP + Station Mode
+
+### 30.4 Una página web en el ESP32 
