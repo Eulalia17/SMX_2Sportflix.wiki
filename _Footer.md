@@ -1397,9 +1397,31 @@ Si no → false.
 
 (1) Objetivo de la practica
 
+Configurar el ESP32 en modo Station (STA) para que se conecte a una red WiFi existente (router) y obtener una dirección IP válida dentro de la red local.
+
 (2) Material y explicacion de cada componente
 
+ESP32 → Microcontrolador con WiFi integrado (2.4 GHz).
+
+Cable USB → Alimentación y programación.
+
+PC con Arduino IDE → Para cargar el código y ver el monitor serie.
+
+Router WiFi → Proporciona la red inalámbrica.
+
 (3) Esquema del circuito como se muestra mas abajo
+
+┌────────────┐        USB        ┌──────────────┐
+│    ESP32   │ ───────────────▶ │      PC      │
+│            │                  │ (Arduino IDE)│
+└────────────┘                  └──────────────┘
+       │
+       │  WiFi (2.4 GHz)
+       ▼
+┌────────────────┐
+│   Router WiFi  │
+└────────────────┘
+
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
@@ -1565,6 +1587,44 @@ loop() queda vacío.
 
 ### 30.2 Access Point mode
 
+(1) Objetivo de la practica
+
+Configurar el ESP32 para que cree su propia red WiFi (Access Point) y permitir que otros dispositivos se conecten a ella.
+
+(2) Material y explicacion de cada componente
+
+(3) Esquema del circuito como se muestra mas abajo
+
+(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(5) Video de la practica
+
+(6) Imagen para la entrada del blog o proyecto
+
 ### 30.3 AP + Station Mode
 
+(1) Objetivo de la practica
+
+(2) Material y explicacion de cada componente
+
+(3) Esquema del circuito como se muestra mas abajo
+
+(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(5) Video de la practica
+
+(6) Imagen para la entrada del blog o proyecto
+
 ### 30.4 Una página web en el ESP32 
+
+(1) Objetivo de la practica
+
+(2) Material y explicacion de cada componente
+
+(3) Esquema del circuito como se muestra mas abajo
+
+(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+(5) Video de la practica
+
+(6) Imagen para la entrada del blog o proyecto
