@@ -1626,69 +1626,6 @@ Smartphone o portátil para conectarse al AP
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
-(5) Video de la practica
-
-(6) Imagen para la entrada del blog o proyecto
-
-### 30.3 AP + Station Mode
-
-(1) Objetivo de la practica
-
-Configurar el ESP32 en modo dual:
-
-Conectado al router (Station)
-
-Creando su propia red WiFi (AP)
-
-(2) Material y explicacion de cada componente
-
-ESP32
-
-Router
-
-PC
-
-Smartphone
-
-(3) Esquema del circuito como se muestra mas abajo
-
-                 WiFi creada por el ESP32
-               (Red: ESP32_AP - 2.4 GHz)
-
-          📱 Smartphone        💻 Portátil
-                 │                 │
-                 │                 │
-                 └────── WiFi ─────┘
-                         │
-                  ┌────────────┐
-                  │   ESP32    │◀───────── WiFi (Station)
-                  │ (AP + STA) │           Router
-                  └────────────┘
-                         │
-                         │ USB
-                         ▼
-                  ┌──────────────┐
-                  │      PC      │
-                  │ (Arduino IDE)│
-                  └──────────────┘
-
-
-(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
-
-(5) Video de la practica
-
-(6) Imagen para la entrada del blog o proyecto
-
-### 30.4 Una página web en el ESP32 
-
-(1) Objetivo de la practica
-
-(2) Material y explicacion de cada componente
-
-(3) Esquema del circuito como se muestra mas abajo
-
-(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
-
 1️⃣ Librerías
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -1783,7 +1720,9 @@ Está vacía porque solo se configuran los modos WiFi.
 📊 Diferencia entre las dos IP
 Cuando corre correctamente, tendrás:
 
-<img width="408" height="140" alt="image" src="https://github.com/user-attachments/assets/9beb809c-92de-420f-9528-9947f0212d67" />
+<img width="477" height="154" alt="image" src="https://github.com/user-attachments/assets/70680c9c-2187-431e-8a33-eae374960327" />
+
+👉 El ESP32 tendrá dos IP al mismo tiempo.
 
 🧩 Componentes del código explicados
 
@@ -1795,7 +1734,7 @@ Almacenan datos en memoria.
 
 🔹 Funciones importantes
 
-<img width="282" height="343" alt="image" src="https://github.com/user-attachments/assets/93f64fb6-2ec3-4616-ada4-3ab1eb3b54c1" />
+<img width="314" height="333" alt="image" src="https://github.com/user-attachments/assets/f3725482-0b81-4090-9711-f0d87836454c" />
 
 🔹 Estructura while
 while(condición){
@@ -1810,7 +1749,6 @@ WiFi.mode(WIFI_AP);
 
 Por:
 WiFi.mode(WIFI_AP_STA);
-
 
 🧠 Flujo completo del programa
 Inicia Serial.
@@ -1840,6 +1778,361 @@ Connecting to RouterName
 Connected, IP address:
 192.168.1.105
 Setup End
+
+
+(5) Video de la practica
+
+(6) Imagen para la entrada del blog o proyecto
+
+### 30.3 AP + Station Mode
+
+(1) Objetivo de la practica
+
+Configurar el ESP32 en modo dual:
+
+Conectado al router (Station)
+
+Creando su propia red WiFi (AP)
+
+(2) Material y explicacion de cada componente
+
+ESP32
+
+Router
+
+PC
+
+Smartphone
+
+(3) Esquema del circuito como se muestra mas abajo
+
+                 WiFi creada por el ESP32
+               (Red: ESP32_AP - 2.4 GHz)
+
+          📱 Smartphone        💻 Portátil
+                 │                 │
+                 │                 │
+                 └────── WiFi ─────┘
+                         │
+                  ┌────────────┐
+                  │   ESP32    │◀───────── WiFi (Station)
+                  │ (AP + STA) │           Router
+                  └────────────┘
+                         │
+                         │ USB
+                         ▼
+                  ┌──────────────┐
+                  │      PC      │
+                  │ (Arduino IDE)│
+                  └──────────────┘
+
+
+(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+🧠 ¿Cómo funciona todo junto?
+Crea su propia red WiFi.
+Se conecta a internet por el router.
+Sirve una página web accesible desde:
+La IP del AP (ej: 192.168.4.1)
+La IP que le asigna el router (ej: 192.168.1.120)
+
+⚠️ ERROR IMPORTANTE EN TU CÓDIGO
+Antes de explicar, hay 2 problemas:
+❌ 1️⃣ Falta declarar el servidor
+Debes agregar arriba:
+WebServer server(80);
+
+
+❌ 2️⃣ Error de comentario
+Tienes:
+/ Función que envía un mensaje...
+
+Debe ser:
+// Función que envía un mensaje...
+
+o
+/* Función que envía un mensaje */
+
+
+🔎 Explicación por partes
+
+📡 Parte 1 – Modo WiFi
+Actualmente usas:
+WiFi.mode(WIFI_AP);
+
+🔴 Para que realmente sea AP + STA simultáneo, debería ser:
+WiFi.mode(WIFI_AP_STA);
+
+
+🌐 Parte 2 – Conexión al Router
+WiFi.begin(ssid, password);
+
+Inicia conexión en modo estación.
+Luego:
+while (WiFi.status() != WL_CONNECTED)
+
+Espera hasta conectarse.
+
+🖥️ Parte 3 – Servidor Web
+
+🔹 Crear rutas
+server.on("/", handle_OnConnect);
+
+Cuando alguien entre a:
+http://IP_DEL_ESP32/
+
+Se ejecuta:
+handle_OnConnect();
+
+
+🔹 Página no encontrada
+server.onNotFound(handle_NotFound);
+
+Si la URL no existe → error 404.
+
+🔹 Iniciar servidor
+server.begin();
+
+Comienza a escuchar en el puerto 80.
+
+🔁 Loop principal
+void loop() {
+   server.handleClient();
+}
+
+⚡ MUY IMPORTANTE
+Esta línea:
+server.handleClient();
+
+Permite que el ESP32 atienda peticiones web.
+Si la quitas → el servidor no funciona.
+
+🧩 Funciones del servidor
+
+🔹 handle_NotFound()
+server.send(404,"text/plain", "No hay respuesta");
+
+Envía:
+Código HTTP 404
+Tipo texto plano
+Mensaje personalizado
+
+🔹 handle_OnConnect()
+server.send(200, "text/html", SendHTML("Hola a todos"));
+
+Envía:
+Código 200 (OK)
+Tipo HTML
+Contenido generado por SendHTML()
+
+🏗️ Función SendHTML()
+Esta función construye una página HTML completa como texto.
+
+🔹 ¿Qué es esto?
+String ptr = "<!DOCTYPE html>";
+
+Es una variable tipo String.
+Luego se va concatenando:
+ptr += "<html>";
+ptr += "<head>";
+
+
+🔹 Parte dinámica
+Esta línea es clave:
+ptr += S;
+
+El parámetro S es lo que tú envías:
+SendHTML("Hola a todos")
+
+Por eso el texto cambia dinámicamente.
+
+🧠 Flujo completo del programa
+Se inicia Serial.
+Se activa modo AP.
+Se conecta al router.
+Se inicia servidor web.
+Entra en loop infinito.
+Cuando alguien abre el navegador:
+Se ejecuta handle_OnConnect()
+Se genera HTML
+Se envía al cliente
+
+🌍 ¿Cómo probarlo?
+Cargar código.
+Ver IP en monitor serial.
+Conectarte:
+Desde celular al AP
+O desde tu red local
+Abrir navegador.
+Escribir la IP.
+Verás:
+Kirby web
+Hola a todos
+
+
+🧠 Conceptos importantes que estás usando
+
+<img width="380" height="370" alt="image" src="https://github.com/user-attachments/assets/353f2d2a-28d3-491b-be98-e72060ef336a" />
+
+
+(5) Video de la practica
+
+(6) Imagen para la entrada del blog o proyecto
+
+### 30.4 Una página web en el ESP32 
+
+(1) Objetivo de la practica
+
+(2) Material y explicacion de cada componente
+
+(3) Esquema del circuito como se muestra mas abajo
+
+(4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
+
+🧠 ¿Cómo funciona todo junto?
+Crea su propia red WiFi.
+Se conecta a internet por el router.
+Sirve una página web accesible desde:
+La IP del AP (ej: 192.168.4.1)
+La IP que le asigna el router (ej: 192.168.1.120)
+
+⚠️ ERROR IMPORTANTE EN TU CÓDIGO
+Antes de explicar, hay 2 problemas:
+❌ 1️⃣ Falta declarar el servidor
+Debes agregar arriba:
+WebServer server(80);
+
+
+❌ 2️⃣ Error de comentario
+Tienes:
+/ Función que envía un mensaje...
+
+Debe ser:
+// Función que envía un mensaje...
+
+o
+/* Función que envía un mensaje */
+
+
+🔎 Explicación por partes
+
+📡 Parte 1 – Modo WiFi
+Actualmente usas:
+WiFi.mode(WIFI_AP);
+
+🔴 Para que realmente sea AP + STA simultáneo, debería ser:
+WiFi.mode(WIFI_AP_STA);
+
+
+🌐 Parte 2 – Conexión al Router
+WiFi.begin(ssid, password);
+
+Inicia conexión en modo estación.
+Luego:
+while (WiFi.status() != WL_CONNECTED)
+
+Espera hasta conectarse.
+
+🖥️ Parte 3 – Servidor Web
+
+🔹 Crear rutas
+server.on("/", handle_OnConnect);
+
+Cuando alguien entre a:
+http://IP_DEL_ESP32/
+
+Se ejecuta:
+handle_OnConnect();
+
+
+🔹 Página no encontrada
+server.onNotFound(handle_NotFound);
+
+Si la URL no existe → error 404.
+
+🔹 Iniciar servidor
+server.begin();
+
+Comienza a escuchar en el puerto 80.
+
+🔁 Loop principal
+void loop() {
+   server.handleClient();
+}
+
+⚡ MUY IMPORTANTE
+Esta línea:
+server.handleClient();
+
+Permite que el ESP32 atienda peticiones web.
+Si la quitas → el servidor no funciona.
+
+🧩 Funciones del servidor
+
+🔹 handle_NotFound()
+server.send(404,"text/plain", "No hay respuesta");
+
+Envía:
+Código HTTP 404
+Tipo texto plano
+Mensaje personalizado
+
+🔹 handle_OnConnect()
+server.send(200, "text/html", SendHTML("Hola a todos"));
+
+Envía:
+Código 200 (OK)
+Tipo HTML
+Contenido generado por SendHTML()
+
+🏗️ Función SendHTML()
+Esta función construye una página HTML completa como texto.
+
+🔹 ¿Qué es esto?
+String ptr = "<!DOCTYPE html>";
+
+Es una variable tipo String.
+Luego se va concatenando:
+ptr += "<html>";
+ptr += "<head>";
+
+
+🔹 Parte dinámica
+Esta línea es clave:
+ptr += S;
+
+El parámetro S es lo que tú envías:
+SendHTML("Hola a todos")
+
+Por eso el texto cambia dinámicamente.
+
+🧠 Flujo completo del programa
+Se inicia Serial.
+Se activa modo AP.
+Se conecta al router.
+Se inicia servidor web.
+Entra en loop infinito.
+Cuando alguien abre el navegador:
+Se ejecuta handle_OnConnect()
+Se genera HTML
+Se envía al cliente
+
+🌍 ¿Cómo probarlo?
+Cargar código.
+Ver IP en monitor serial.
+Conectarte:
+Desde celular al AP
+O desde tu red local
+Abrir navegador.
+Escribir la IP.
+Verás:
+Kirby web
+Hola a todos
+
+
+🧠 Conceptos importantes que estás usando
+
+<img width="441" height="375" alt="image" src="https://github.com/user-attachments/assets/70020cea-3d6c-49f5-9a02-c6debdeedc6a" />
 
 
 (5) Video de la practica
