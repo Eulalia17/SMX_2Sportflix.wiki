@@ -1786,6 +1786,9 @@ Setup End
 
 (6) Imagen para la entrada del blog o proyecto
 
+<img width="255" height="777" alt="image" src="https://github.com/user-attachments/assets/139748ec-98b7-46f2-a69a-30f89a44f692" />
+
+
 ### 30.3 AP + Station Mode
 
 (1) Objetivo de la practica
