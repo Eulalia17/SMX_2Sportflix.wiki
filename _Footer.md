@@ -1593,7 +1593,36 @@ Configurar el ESP32 para que cree su propia red WiFi (Access Point) y permitir q
 
 (2) Material y explicacion de cada componente
 
+ESP32
+
+Cable USB
+
+PC
+
+Smartphone o portátil para conectarse al AP
+
 (3) Esquema del circuito como se muestra mas abajo
+
+                 WiFi creada por el ESP32
+               (Red: ESP32_AP - 2.4 GHz)
+
+          📱 Smartphone        💻 Portátil
+                 │                 │
+                 │                 │
+                 └────── WiFi ─────┘
+                         │
+                  ┌────────────┐
+                  │   ESP32    │
+                  │  (Modo AP) │
+                  └────────────┘
+                         │
+                         │ USB
+                         ▼
+                  ┌──────────────┐
+                  │      PC      │
+                  │ (Arduino IDE)│
+                  └──────────────┘
+
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
@@ -1605,9 +1634,44 @@ Configurar el ESP32 para que cree su propia red WiFi (Access Point) y permitir q
 
 (1) Objetivo de la practica
 
+Configurar el ESP32 en modo dual:
+
+Conectado al router (Station)
+
+Creando su propia red WiFi (AP)
+
 (2) Material y explicacion de cada componente
 
+ESP32
+
+Router
+
+PC
+
+Smartphone
+
 (3) Esquema del circuito como se muestra mas abajo
+
+                 WiFi creada por el ESP32
+               (Red: ESP32_AP - 2.4 GHz)
+
+          📱 Smartphone        💻 Portátil
+                 │                 │
+                 │                 │
+                 └────── WiFi ─────┘
+                         │
+                  ┌────────────┐
+                  │   ESP32    │◀───────── WiFi (Station)
+                  │ (AP + STA) │           Router
+                  └────────────┘
+                         │
+                         │ USB
+                         ▼
+                  ┌──────────────┐
+                  │      PC      │
+                  │ (Arduino IDE)│
+                  └──────────────┘
+
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
