@@ -1393,7 +1393,7 @@ Si no → false.
 
 # M12UF1A6-WIFI
 
-1) Objetivo de la practica
+(1) Objetivo de la practica
 
 (2) Material y explicacion de cada componente
 
