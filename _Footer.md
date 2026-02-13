@@ -1401,6 +1401,162 @@ Si no → false.
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
+🔎 Explicación paso a paso del código</h1>
+
+1️⃣ Librerías
+#include <WiFi.h>
+#include <WebServer.h>
+📌 ¿Qué hacen?
+WiFi.h → Permite controlar la conexión WiFi del ESP32.
+WebServer.h → Permite crear un servidor web (aunque en este código no se usa todavía).
+
+2️⃣ Variables globales
+char ssid_AP[] = "Kirby_ESP32";
+char passwd_AP[] = "1234567";
+🔹 ¿Qué son?
+Son arreglos de caracteres (strings en C).
+ssid_AP → Nombre de la red WiFi.
+passwd_AP → Contraseña del WiFi.
+📌 Se declaran como char[] porque la función WiFi.softAP() requiere cadenas tipo C.
+
+3️⃣ Configuración de IP
+IPAddress local_IP(192,168,1,150);
+IPAddress gateway(192,168,1,1);
+IPAddress subnet(255,255,255,0);
+🔹 ¿Qué es IPAddress?
+Es una clase que representa direcciones IP.
+🔹 Significado de cada variable:
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-4e173216-7fff-5c6e-0223-a895d82c50e8"><div dir="ltr" style="margin-left:0pt;" align="left">
+Variable | Significado
+-- | --
+local_IP | IP del ESP32
+gateway | Puerta de enlace
+subnet | Máscara de red
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+📌 Esto permite asignar una IP fija al ESP32.
+
+⚙️ Función setup()
+void setup() {
+📌 ¿Qué es?
+setup() se ejecuta una sola vez cuando el ESP32 enciende.
+
+🔹 Inicialización del monitor serial
+Serial.begin(115200);
+delay(2000);
+Serial.begin(115200) → Inicia comunicación serial.
+delay(2000) → Espera 2 segundos.
+
+🔹 Desconectar WiFi anterior
+WiFi.disconnect();
+Desconecta cualquier conexión previa.
+
+🔹 Cambiar modo WiFi
+WiFi.mode(WIFI_AP);
+Pone el ESP32 en modo Access Point.
+📌 Modos posibles:
+WIFI_STA → Cliente
+WIFI_AP → Punto de acceso
+WIFI_AP_STA → Ambos
+
+🔹 Configurar IP del AP
+WiFi.softAPConfig(local_IP, gateway, subnet)
+Devuelve:
+true → Configuración exitosa
+false → Error
+Se usa operador ternario:
+Serial.println(WiFi.softAPConfig(local_IP, gateway,subnet) ? "Ready" : "Failed!");
+👉 Esto significa:
+if (resultado)
+  imprimir "Ready"
+else
+  imprimir "Failed!"
+
+🔹 Crear el Access Point
+boolean result = WiFi.softAP(ssid_AP, passwd_AP);
+📌 Crea la red WiFi usando:
+ssid_AP
+passwd_AP
+Devuelve true si funciona.
+
+🔹 Verificación con if
+if(result){
+Si el AP se creó correctamente:
+Serial.println("Ready");
+
+
+🔹 Mostrar IP del ESP32
+WiFi.softAPIP().toString()
+softAPIP() → Obtiene la IP.
+toString() → Convierte a texto.
+
+🔹 Mostrar MAC Address
+WiFi.softAPmacAddress().c_str()
+Obtiene la dirección MAC.
+.c_str() convierte el objeto String a formato C.
+
+🔁 Función loop()
+void loop() {
+}
+📌 Se ejecuta continuamente.
+En este caso está vacía porque solo queremos crear el AP.
+
+🧩 Componentes del código explicados
+🔹 Variables
+Son espacios en memoria para guardar datos.
+Ejemplos:
+char ssid_AP[]
+IPAddress local_IP
+boolean result
+
+🔹 Funciones
+Bloques de código reutilizables.
+Ejemplos:
+setup()
+loop()
+WiFi.softAP()
+WiFi.softAPConfig()
+
+🔹 Condicional if
+Permite ejecutar código solo si se cumple una condición.
+if(result){
+  // ejecutar
+}
+
+🔹 Operador Ternario
+Forma corta de un if-else:
+(condicion) ? valor_si_true : valor_si_false;
+
+📶 ¿Qué ocurre físicamente?
+Cuando el código corre:
+El ESP32 crea la red Kirby_ESP32.
+Tu celular o laptop puede conectarse.
+El ESP32 actúa como mini-router.
+Usa IP 192.168.1.150.
+
+🚀 Resultado Final
+Cuando abres el monitor serial verás algo como:
+Setting soft-AP configuration ...
+Ready
+Setting soft-AP ...
+Ready
+Soft-AP IP address = 192.168.1.150
+MAC address = 24:6F:28:XX:XX:XX
+Setup End
+
+🎯 Resumen ultra simple
+Se definen variables (SSID, password, IP).
+setup() configura el ESP32.
+Se activa modo AP.
+Se crea la red WiFi.
+Se imprime información en serial.
+loop() queda vacío.
+
+
 (5) Video de la practica
 
 (6) Imagen para la entrada del blog o proyecto
