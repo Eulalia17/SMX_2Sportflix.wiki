@@ -1587,6 +1587,8 @@ loop() queda vacío.
 
 <img width="314" height="785" alt="image" src="https://github.com/user-attachments/assets/ad0040c4-478e-4be4-b787-a73a71aac25a" />
 
+<img width="477" height="780" alt="image" src="https://github.com/user-attachments/assets/73a73bb7-fb84-4646-9a3d-fe7d01f00a62" />
+
 ### 30.2 Access Point mode
 
 (1) Objetivo de la practica
