@@ -1585,6 +1585,8 @@ loop() queda vacío.
 
 (6) Imagen para la entrada del blog o proyecto
 
+<img width="314" height="785" alt="image" src="https://github.com/user-attachments/assets/ad0040c4-478e-4be4-b787-a73a71aac25a" />
+
 ### 30.2 Access Point mode
 
 (1) Objetivo de la practica
