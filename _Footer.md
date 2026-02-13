@@ -1983,9 +1983,41 @@ Hola a todos
 
 (1) Objetivo de la practica
 
-(2) Material y explicacion de cada componente
+Crear un servidor web en el ESP32 accesible desde un navegador.
+
+(2) Material y explicación de cada componente
+
+ESP32
+
+Router
+
+Navegador web
 
 (3) Esquema del circuito como se muestra mas abajo
+
+        🌐 Navegador Web (PC / Móvil)
+              http://IP_ESP32:PUERTO
+                       │
+                       │  HTTP
+                       ▼
+                ┌────────────┐
+                │   ESP32    │
+                │ Servidor   │
+                │   Web      │
+                └────────────┘
+                       │
+                       │ WiFi
+                       ▼
+                ┌────────────┐
+                │   Router   │
+                └────────────┘
+                       │
+                       │ USB
+                       ▼
+                ┌──────────────┐
+                │      PC      │
+                │ (Arduino IDE)│
+                └──────────────┘
 
 (4) How To + Codigo explicado: uso de las variables, funciones y demas componentes del codigo
 
