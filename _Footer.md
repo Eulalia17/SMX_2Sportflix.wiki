@@ -1984,6 +1984,8 @@ Hola a todos
 
 (6) Imagen para la entrada del blog o proyecto
 
+<img width="320" height="783" alt="image" src="https://github.com/user-attachments/assets/bd74b1c4-c6c2-49a9-a835-b2db8cc8db83" />
+
 ### 30.4 Una página web en el ESP32 
 
 (1) Objetivo de la practica
@@ -2175,3 +2177,5 @@ Hola a todos
 (5) Video de la practica
 
 (6) Imagen para la entrada del blog o proyecto
+
+<img width="382" height="646" alt="image" src="https://github.com/user-attachments/assets/7cf084d9-2342-421a-b0c7-85074a142aa1" />
